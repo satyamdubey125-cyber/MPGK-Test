@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPGK Mock Tests (Q 251-300)</title>
+    <!-- All styles are embedded for 100% offline use -->
+    <style>
+        /* Styles are 100% inline, no external requests */
+        :root {
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --correct-color: #28a745;
+            --incorrect-color: #dc3545;
+            --unanswered-color: #f8f9fa;
+            --selected-color: #e0f7fa;
+            --selected-border: #00bcd4;
+            --light-gray: #f1f3f5;
+            --gray-border: #dee2e6;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+        }
+
+        body {
+            /* Font stack will fall back to system fonts */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+        }
+
+        #app-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .header-bar {
+            padding: 1.5rem 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .header-bar h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            text-align: center;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            display: none;
+            padding: 2rem;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        /* --- Selection Container --- */
+        #selection-container h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--text-dark);
+        }
+        
+        #test-selection-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .test-select-btn {
+            width: 100%;
+            padding: 1.25rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--primary-color);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .test-select-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .test-select-btn small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+
+        /* --- Quiz Container --- */
+        #question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        #question-number {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        #timer {
+            font-size: 1.1rem;
+            font-weight: 600;
+            background-color: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        #question-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            white-space: pre-line;
+        }
+
+        #options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            background-color: var(--light-gray);
+        }
+
+        .option.selected {
+            background-color: var(--selected-color);
+            border-color: var(--selected-border);
+            color: #004a55;
+            box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.3);
+        }
+
+        #navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-border);
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:disabled {
+            background-color: var(--gray-border);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        #prev-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+        #prev-btn:not(:disabled):hover {
+            background-color: #5a6268;
+        }
+        
+        #next-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        #next-btn:not(:disabled):hover {
+            background-color: var(--primary-hover);
+        }
+
+        #submit-btn {
+            background-color: var(--incorrect-color);
+            color: white;
+            display: none; /* Shown on last question */
+        }
+        #submit-btn:not(:disabled):hover {
+            background-color: #c82333;
+        }
+
+        /* --- Result Container --- */
+        #result-header {
+            text-align: center;
+        }
+        #result-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-item {
+            background-color: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .summary-item h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        
+        .summary-item p {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        #score { color: var(--primary-color); }
+        #correct-count { color: var(--correct-color); }
+        #incorrect-count { color: var(--incorrect-color); }
+
+        #question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-item {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-border);
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .grid-item:hover {
+            transform: scale(1.1);
+        }
+
+        .grid-item.correct {
+            background-color: var(--correct-color);
+            color: white;
+            border-color: var(--correct-color);
+        }
+        .grid-item.incorrect {
+            background-color: var(--incorrect-color);
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        .grid-item.unanswered {
+            background-color: var(--unanswered-color);
+        }
+
+        #back-to-selection-btn {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* --- Solution Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: #aaa;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        #solution-q-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            white-space: pre-line;
+            background-color: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .answer-box {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .answer-box.your-correct {
+             background-color: #d4edda;
+             border: 1px solid #c3e6cb;
+             color: #155724;
+        }
+        
+        .answer-box.your-incorrect {
+             background-color: #f8d7da;
+             border: 1px solid #f5c6cb;
+             color: #721c24;
+        }
+
+        .answer-box.correct-ans {
+             background-color: #d4edda;
+             border: 1px solid #c3e6cb;
+             color: #155724;
+        }
+        
+        .answer-box.unanswered-ans {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+        }
+        
+        #solution-explanation {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-border);
+            background-color: #fdfdfd;
+            padding: 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            white-space: pre-line; /* Preserve line breaks in solution */
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+            #app-container {
+                margin: 10px auto;
+                width: 100%;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .header-bar {
+                padding: 1rem;
+            }
+            .header-bar h1 {
+                font-size: 1.25rem;
+            }
+            #question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            #question-text {
+                font-size: 1.1rem;
+            }
+            .nav-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            .modal-content {
+                margin: 5% auto;
+                width: 95%;
+                padding: 1.5rem;
+            }
+            .close-btn {
+                top: 0.5rem;
+                right: 1rem;
+            }
+            .test-select-btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- Header -->
+        <div class="header-bar">
+            <h1 id="main-header">MPGK Mock Tests (Q 251-300)</h1>
+        </div>
+
+        <!-- Test Selection Container -->
+        <div id="selection-container" class="container active">
+            <h2>Select a Mock Test</h2>
+            <div id="test-selection-grid">
+                <button id="start-test-1" class="test-select-btn">
+                    Mock Test 1 <small>(Questions 251-260)</small>
+                </button>
+                <button id="start-test-2" class="test-select-btn">
+                    Mock Test 2 <small>(Questions 261-270)</small>
+                </button>
+                <button id="start-test-3" class="test-select-btn">
+                    Mock Test 3 <small>(Questions 271-280)</small>
+                </button>
+                <button id="start-test-4" class="test-select-btn">
+                    Mock Test 4 <small>(Questions 281-290)</small>
+                </button>
+                <button id="start-test-5" class="test-select-btn">
+                    Mock Test 5 <small>(Questions 291-300)</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="container">
+            <div id="question-header">
+                <span id="question-number">Question 1 of 10</span>
+                <span id="timer">Time: 00:00</span>
+            </div>
+            <div id="question-text">Loading question...</div>
+            <div id="options-container"></div>
+            <div id="navigation-buttons">
+                <button id="prev-btn" class="nav-btn">Previous</button>
+                <button id="submit-btn" class="nav-btn">Submit Test</button>
+                <button id="next-btn" class="nav-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Result Container -->
+        <div id="result-container" class="container">
+            <h2 id="result-header">Test Results</h2>
+            <div id="result-summary">
+                <div class="summary-item">
+                    <h3>Score</h3>
+                    <p id="score">0%</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Correct</h3>
+                    <p id="correct-count">0</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Incorrect</h3>
+                    <p id="incorrect-count">0</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Unanswered</h3>
+                    <p id="unanswered-count">0</p>
+                </div>
+            </div>
+            <h3>Review Your Answers</h3>
+            <p>Click on a question number to see the solution.</p>
+            <div id="question-grid"></div>
+            <button id="back-to-selection-btn" class="nav-btn">Back to Test Selection</button>
+        </div>
+    </div>
+
+    <!-- Solution Modal -->
+    <div id="solution-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="solution-q-number">Question 251</h3>
+            <div id="solution-q-text"></div>
+            
+            <h4>Your Answer:</h4>
+            <div id="solution-your-ans" class="answer-box"></div>
+            
+            <h4>Correct Answer:</h4>
+            <div id="solution-correct-ans" class="answer-box correct-ans"></div>
+            
+            <h4>Explanation:</h4>
+            <div id="solution-explanation"></div>
+        </div>
+    </div>
+
+    <!-- All JavaScript is embedded for 100% offline use -->
+    <script>
+        // Data for Test 1 (Q 251-260)
+        const testData1 = [
+            {
+                "originalQNumber": 251,
+                "q": "251. सुभद्राकुमारी चौहान सृजनपीठ की स्थापना कहाँ की गई है? / Where the Subhadrakumari Chauhan Srijan Peeth has been establishes?",
+                "options": [
+                    "(a) भोपाल / Bhopal",
+                    "(b) इंदौर / Indore",
+                    "(c) जबलपुर / Jabalpur",
+                    "(d) ग्वालियर / Gwalior"
+                ],
+                "correct": 2,
+                "solution": "सुभद्रा कुमारी चौहान सृजनपीठ रानी दुर्गावती विश्वविद्यालय में स्थापित किया गया। रानी दुर्गावती विश्वविद्यालय जबलपुर जिले में स्थित है।"
+            },
+            {
+                "originalQNumber": 252,
+                "q": "252. ध्रुपद संगीत अकादमी की स्थापना कहाँ पर की गई थी। / Where was the Dhrupad Sangeet Academy established?",
+                "options": [
+                    "(a) भोपाल / Bhopal",
+                    "(b) इंदौर / Indore",
+                    "(c) जबलपुर / Jabalpur",
+                    "(d) ग्वालियर / Gwalior"
+                ],
+                "correct": 0,
+                "solution": "ध्रुपद संगीत अकादमी भोपाल ध्रुपद गायकों के प्रशिक्षण के लिए एक संस्था है। इसकी स्थापना मध्यप्रदेश सरकार द्वारा 1981 में राज्य की राजधानी भोपाल में की गई थी।"
+            },
+            {
+                "originalQNumber": 253,
+                "q": "253. मेले व उनके संबंध स्थल के विषय में निम्न कौनसा गलत है? / Which of the following is incorrect about the fair and theis associated place?",
+                "options": [
+                    "(a) कान्हा बाबा का मेला-शोडलपुर (हरदा) / Fair of Kanha Baba-Shodalpur (Harda)",
+                    "(b) सिंगाजी का मेला-पिपल्या / Fair of Singaji-Papalya",
+                    "(c) जोगेश्वरी देवी का मेला-नीमच / Fair of Jogeshwari Devi-Neemuch",
+                    "(d) शहीद का मेला-सनावद / Martyr's Fair-Sanawad"
+                ],
+                "correct": 2,
+                "solution": "जोगेश्वरी देवी का मेला अशोकनगर के चंदेरी में आयोजित किया जाता है। चंदेरी के शासक जोगेश्वरी देवी के भक्त थे। राजा को कुष्ठ रोग था। देवी ने उन्हें पंद्रह दिनों के बाद एक जगह पर आने के लिए कहा, लेकिन राजा तीसरे दिन ही वहाँ आ गये। उस समय देवी का केवल सिर ही दिखाई दिया। राजा का कुष्ठ ठीक हो गया और उसी दिन से इस मेले की शुरुआत हुई।"
+            },
+            {
+                "originalQNumber": 254,
+                "q": "254. मध्यप्रदेश संस्कृति विभाग द्वारा प्रदत्त सर्वोच्च सम्मान है- / The highest honor conferred by the Madhya Pradesh Culture Department is-",
+                "options": [
+                    "(a) महात्मा गाँधी सम्मान / Mahatma Gandhi Samman",
+                    "(b) कालीदास सम्मान / Kalidas Samman",
+                    "(c) इकबाल सम्मान / Iqbal Samman",
+                    "(d) तुलसी सम्मान / Tulsi Samman"
+                ],
+                "correct": 0,
+                "solution": "महात्मा गांधी पुरस्कार की स्थापना 1995 में की गई थी। यह पुरस्कार समाज सेवा एवं मानव कल्याण के लिए दिया जाता है। राष्ट्रपिता महात्मा गांधी और लाल बहादुर शास्त्री की जयंती पर अक्टूबर को भोपाल में रविंद्र भवन में ग्रामीण विकास विज्ञान समिति जोधपुर को राष्ट्रीय महात्मा गांधी सम्मान 2021 से सम्मानित किया गया है। 18 जून 2023 को गीता प्रेस गोरखपुर को गांधी शांति पुरस्कार से सम्मानित किया गया।"
+            },
+            {
+                "originalQNumber": 255,
+                "q": "255. अमीर खाँ समारोह कहाँ मनाया जाता है? / Where is the Amir Khan ceremony celebrated?",
+                "options": [
+                    "(a) भोपाल में / in Bhopal",
+                    "(b) इंदौर में / in Indore",
+                    "(c) ग्वालियर में / in Gwalior",
+                    "(d) धार में / in Dhar"
+                ],
+                "correct": 1,
+                "solution": "अलाउद्दीन खान संगीत अकादमी के सहयोग से इंदौर में अमीर खां संगीत समारोह आयोजित किया जाता है।"
+            },
+            {
+                "originalQNumber": 256,
+                "q": "256. 'उर्मिला' महाकाव्य के रचनाकार हैं- / The author of the epic 'Urmila' is-",
+                "options": [
+                    "(a) बालकृष्ण शर्मा नवीन / Balkrishna Sharma Naveen",
+                    "(b) गजानन माधव मुक्तिबोध / Gajanan Madhav Muktibodh",
+                    "(c) पं. भवानी प्रसाद मिश्र / Pt. Bhawani Prasad Mishra",
+                    "(d) हरिशंकर परसाई / Harishankar Parsai"
+                ],
+                "correct": 0,
+                "solution": "बालकृष्ण शर्मा नवीन का जन्म मध्यप्रदेश के शाजापुर जिले में हुआ। यह लोक सभा सदस्य और राज्य सभा सदस्य भी रहे है। इनकी प्रमुख रचनाएँ कुमकुम, रश्मिरेखा, उर्मिला आदि।"
+            },
+            {
+                "originalQNumber": 257,
+                "q": "257. खेलो इंडिया यूथ गेम्स 2022 में मध्यप्रदेश की हिमांशु मिश्रा ने कौन-सा पदक जीता है? / Which medal has been won by Himanshu Mishra of Madhya Pradesh in Khelo India Youth Games-2022?",
+                "options": [
+                    "(a) कांस्य / Bronze",
+                    "(b) स्वर्ण / Gold",
+                    "(c) रजत / Silver",
+                    "(d) इनमें से कोई नहीं / No of these"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश के सतना जिले हिमांशु मिश्रा को खेलो इंडिया यूथ गेम्स 2022 में स्वर्ण पदक मिला है।"
+            },
+            {
+                "originalQNumber": 258,
+                "q": "258. निम्न नगरों के प्राचीन व नवीन नामों में असंबद्ध है- / Which of the following is unrelated between ancient and new names of the cities?",
+                "options": [
+                    "(a) महिष्मति-महेश्वर (खरगौन) / Mahishmati Maheshwar (Khargaon)",
+                    "(b) चेदि क्षेत्र-खजुराहों (छतरपुर) / Chedi area-Khajuraho (Chhatarpur)",
+                    "(c) वत्स क्षेत्र-ग्वालियर / Vats region - Gwalior",
+                    "(d) दशपुर-सोहागपुर / Dashpur - Sohagpur"
+                ],
+                "correct": 3,
+                "solution": "दशपुर मंदसौर जिले का प्राचीन नाम है।"
+            },
+            {
+                "originalQNumber": 259,
+                "q": "259. 'गजगामिनी' फिल्म के निर्माता थे- / The producer of the film 'Gajagamini' was-",
+                "options": [
+                    "(a) अशोक कुमार / Ashok Kumar",
+                    "(b) किशोर कुमार / Kishore Kumar",
+                    "(c) मकबूल फिदा हुसैन / Maqbool Fida Hussain",
+                    "(d) कुमार गंधर्व / Kumar Gandharva"
+                ],
+                "correct": 2,
+                "solution": "मकबूल फिदा हुसैन चित्रकला के लिए प्रसिद्ध है इन्होंने चित्रकला पेशे की शुरुआत ज्यूरिख में 1952 में प्रदर्शनियों के माध्यम से की। वह फोर्ब्स पत्रिका द्वारा 'पिकासो ऑफ इंडिया' के भी हकदार थे। उन्होंने दो राष्ट्रीय पुरस्कार विजेता फिल्मों का निर्देशन किया था, 'गज गामिनी' फिल्म के निर्देशक थे।"
+            },
+            {
+                "originalQNumber": 260,
+                "q": "260. 'मालविकाग्निमित्रम' नाटक के रचनाकार निम्न में से कौन थे? / Who among the following was the author of the play 'Malavikagnimitram'?",
+                "options": [
+                    "(a) कालीदास / Kalidas",
+                    "(b) कबीरदास / Kabirdas",
+                    "(c) तुलसीदास / Tulsidas",
+                    "(d) राजाभोज / Rajabhoj"
+                ],
+                "correct": 0,
+                "solution": "कालीदास प्राचीन भारत के महान शास्त्रीय संस्कृत कवियों और नाटककारों में से एक हैं। इनकी प्रमुख रचनाएँ मालविकाग्निमित्र, विक्रमोर्वशीयम्, अभिज्ञान-सकुंतला, और रघुवंश, कुमारसंभव और मेघदूत जैसी कविताएँ हैं।"
+            }
+        ];
+        
+        // Data for Test 2 (Q 261-270)
+        const testData2 = [
+            {
+                "originalQNumber": 261,
+                "q": "261. निम्न में से कौन-सी रचना आचार्य केशवदास द्वारा रचित है? / Which of the following works is composed by Acharya Keshavdas?",
+                "options": [
+                    "(a) रसिक प्रिया / Rasik Priya",
+                    "(b) जय विलास / Jai Vilas",
+                    "(c) राग रसायन / Raag Rasayan",
+                    "(d) हितोपदेश / Hito Padesh"
+                ],
+                "correct": 0,
+                "solution": "आचार्य केशवदास का जन्म ओरछा के निकट एक गाँव में ब्राह्मण परिवार में हुआ था। इनकी प्रमुख रचनाएँ - रसिकप्रिया, कविप्रिया, नखशिख, छंदमाला, रामचंद्रिका, वीरसिंहदेव चरित, रतनबावनी, विज्ञानगीत और जहाँगीर आदि।"
+            },
+            {
+                "originalQNumber": 262,
+                "q": "262. बाणभट्ट द्वारा रचित है- / It is written by Banbhatta; is-",
+                "options": [
+                    "(a) हर्षचरित / Harsha Charit",
+                    "(b) भूषण हजारा / Bhushan Hazara",
+                    "(c) छत्रसाल दशक / Chhatrasal Dashak",
+                    "(d) उपरोक्त में से कोई नहीं / None of the above"
+                ],
+                "correct": 0,
+                "solution": "बाणभट्ट हर्ष वर्धन के दरबारी कवि थे। हर्ष वर्धन ने उन्हें कवि चक्रवति की उपाधि दी। बाणभट्ट की प्रमुख रचनाएँ-हर्षचरितम् तथा कादम्बरी।"
+            },
+            {
+                "originalQNumber": 263,
+                "q": "263. जनगणना 2011 के अंतिम आँकड़ों के अनुसार मध्यप्रदेश में सबसे कम लिंगानुपात वाला जिला है- / According to the final figures of Census 2011, the district with the lowest sex ratio in Madhya Pradesh is",
+                "options": [
+                    "(a) शिवपुरी / Shivpuri",
+                    "(b) नरसिंहपुर / Narsinghpur",
+                    "(c) भिण्ड / Bhind",
+                    "(d) हरदा / Harda"
+                ],
+                "correct": 2,
+                "solution": "मध्यप्रदेश का कुल लिंगानुपात 931 हैं तथा सबसे कम लिंगानुपात भिण्ड 837 हैं। तथा सबसे ज्यादा लिंगानुपात बालाघाट 1021 हैं।"
+            },
+            {
+                "originalQNumber": 264,
+                "q": "264. पद्माकर मध्यप्रदेश के किस जिले से संबंधित थे? / Padmakar was related to which district of Madhya Pradesh?",
+                "options": [
+                    "(a) सागर / Sagar",
+                    "(b) भिण्ड / Bhind",
+                    "(c) अलीराजपुर / Alirajpur",
+                    "(d) मुरैना / Morena"
+                ],
+                "correct": 0,
+                "solution": "पद्माकर सागर जिले से संबंधित है। इन्हीं के नाम पर मध्यप्रदेश साहित्य अकादमी द्वारा पद्माकर समारोह का आयोजन किया जाता है। जहाँ प्रसिद्ध साहित्यकारों द्वारा काव्य पाठ और वादन किया जाता है।"
+            },
+            {
+                "originalQNumber": 265,
+                "q": "265. बाँधवगढ़ राष्ट्रीय उद्यान किस जिले में स्थित है? / Bandhavgarh National Park is situated in which district?",
+                "options": [
+                    "(a) बालाघाट / Balaghat",
+                    "(b) मण्डला / Mandla",
+                    "(c) उमरिया / Umaria",
+                    "(d) शिवपुरी / Shivpuri"
+                ],
+                "correct": 2,
+                "solution": "बाँधवगढ़ राष्ट्रीय उद्यान उमरिया जिले में स्थित है इसकी स्थापना 1968 में की गई व 1993 में इसे प्रोजेक्ट टाइगर में शामिल किया गया है। यह राष्ट्रीय उद्यान 32 पहाड़ियों से घिरा हुआ है। इसी राष्ट्रीय उद्यान में चरण गंगा नदी प्रवाहित होती है।"
+            },
+            {
+                "originalQNumber": 266,
+                "q": "266. 'तानसेन' मध्यप्रदेश के निम्नलिखित में से कौन से स्थान से संबंधित थे? / 'Tansen', was related to which of the following places of Madhya Pradesh?",
+                "options": [
+                    "(a) बालाघाट / Balaghat",
+                    "(b) महू / Mahu",
+                    "(c) बेहट / Behat",
+                    "(d) देपालपुर / Depalpur"
+                ],
+                "correct": 2,
+                "solution": "तानसेन का जन्म मध्यप्रदेश के ग्वालियर के बेहट में हुआ है। मध्यप्रदेश तानसेन संगीत समारोह का आयोजन ग्वालियर में किया जाता है।"
+            },
+            {
+                "originalQNumber": 267,
+                "q": "267. विश्वविख्यात खजुराहों के मंदिर मध्यप्रदेश के किस जिले में स्थित है? / In which district of Madhya Pradesh, the world famous Khajuraho temples are located?",
+                "options": [
+                    "(a) छतरपुर / Chhatarpur",
+                    "(b) ग्वालियर / Gwalior",
+                    "(c) भोपाल / Bhopal",
+                    "(d) उज्जैन / Ujjain"
+                ],
+                "correct": 0,
+                "solution": "खजुराहों स्मारक समूह जो कि एक हिन्दू और जैन धर्म के स्मारकों का एक समूह है जिसके स्मारक भारतीय राज्य मध्यप्रदेश के छतरपुर क्षेत्र में देखने को मिलते है।"
+            },
+            {
+                "originalQNumber": 268,
+                "q": "268. प्रख्यात गुजरी महल मध्यप्रदेश के किस जिले में स्थित है? / In which district of Madhya Pradesh; the famous Gujri Mahal is situated?",
+                "options": [
+                    "(a) इंदौर / Indore",
+                    "(b) ग्वालियर / Gwalior",
+                    "(c) दतिया / Datia",
+                    "(d) विदिशा / Vidisha"
+                ],
+                "correct": 1,
+                "solution": "गुजरी महल मध्यप्रदेश के ग्वालियर जिले में स्थित है। गुजरी महल भारत के प्रसिद्ध पुरातात्विक संग्रहालयों में से एक है। यह महल जिसका निर्माण राजा मानसिंह ने अपनी पत्नी मृगनयनी के लिए करवाया था।"
+            },
+            {
+                "originalQNumber": 269,
+                "q": "269. मध्यप्रदेश की सबसे ऊँची चोटी कौन-सी है? / Which is the highest peak of Madhya Pradesh?",
+                "options": [
+                    "(a) त्रिकुटा / Trikuta",
+                    "(b) धूपगढ़ / Dhupgarh",
+                    "(c) जानापाव / Janapav",
+                    "(d) सिंगार / Singar"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश के सतपुड़ा पर्वतमाला का सर्वोच्च चोटी धूपगढ़ जो महादेव पहाड़ियों में स्थित स्थान है। इसकी ऊँचाई 1,352 मीटर है।"
+            },
+            {
+                "originalQNumber": 270,
+                "q": "270. मध्यप्रदेश में खेल एवं युवक कल्याण विभाग की स्थापना किस सन् में हुई थी? / The Sports and Youth Welfare Department was established in Madhya Pradesh in which year ?",
+                "options": [
+                    "(a) 1963",
+                    "(b) 1971",
+                    "(c) 1975",
+                    "(d) 1982"
+                ],
+                "correct": 2,
+                "solution": "खेल एवं युवा कल्याण विभाग की स्थापना 1975 में भोपाल में की गई थी। मध्यप्रदेश खेल प्राधिकरण राष्ट्रीय खेल प्राधिकरण के अनुरूप प्रशिक्षण सुविधाएँ प्रदान करता है।"
+            }
+        ];
+        
+        // Data for Test 3 (Q 271-280)
+        const testData3 = [
+            {
+                "originalQNumber": 271,
+                "q": "271. मध्यप्रदेश राज्य क्रीड़ा परिषद का नया नाम क्या है? / What is the new name of Madhya Pradesh State Sports Council?",
+                "options": [
+                    "(a) मध्यप्रदेश खेल न्यायाधिकरण / Madhya Pradesh Sports Tribunal",
+                    "(b) मध्यप्रदेश खेल अनुसंधान संस्थान / Madhya Pradesh Sports Research Institute",
+                    "(c) मध्यप्रदेश खेल प्राधिकरण / Madhya Pradesh Sports Authority",
+                    "(d) मध्यप्रदेश खेल विकास आयोग / Madhya Pradesh Sports Development Commission"
+                ],
+                "correct": 2,
+                "solution": "राज्य सरकार ने म.प्र. खेल क्रीड़ा परिषद को भंग कर उसके स्थान पर म.प्र. खेल प्राधिकरण का गठन 13 जून 2011 को किया है। इसके अध्यक्ष खेल मंत्री हैं इसके अलावा आठ सदस्य होंगे। जिनमें एक सदस्य सचिव होगा। इनके अलावा प्राधिकरण में पांच पदेन सदस्य भी होंगे।"
+            },
+            {
+                "originalQNumber": 272,
+                "q": "272. मध्यप्रदेश बजट 2023-24 को किसका बजट कहा गया है? / Whose budges has been called the Madhya Pradesh Budget 2023-24?",
+                "options": [
+                    "(a) जनता का / of public",
+                    "(b) महिलाओं का / of women",
+                    "(c) गरीबों का / of the poor",
+                    "(d) इनमें से कोई नहीं / None of these"
+                ],
+                "correct": 0,
+                "solution": "2023-24 को आत्मनिर्भर मध्यप्रदेश को दृष्टिगत रखते हुए बजट में विभिन्न योजनाएँ मिशन मोड में तैयार की गई है। 'जनता का बजट' - बजट तैयार करने हेतु जनता के सुझाव प्राप्त कर बजट में सम्मिलित करने का प्रयास किया गया है। वर्ष 2023-24 का बजट प्रथम बार ई-बजट के रूप में प्रस्तुत किया गया।"
+            },
+            {
+                "originalQNumber": 273,
+                "q": "273. राजाभैया पूँचवाले का संबंध किस क्षेत्र से है? / Rajabhaiya Poonchwale is associated with which field?",
+                "options": [
+                    "(a) सितार वादन / Playing of Sitar",
+                    "(b) नाटक / Drama",
+                    "(c) नृत्य / Dance",
+                    "(d) विज्ञान / Science"
+                ],
+                "correct": 0,
+                "solution": "राजा भैया पूँछवाले का जन्म ग्वालियर में हुआ था। इनका पूरा नाम बालकृष्ण आनन्द राव अष्टेकर था। संगीत की प्रारंभिक शिक्षा अपने पिता तथा मेहँदी हुसैन खाँ के शिष्य श्री बलदेव से ली। इनके पूर्वजों को 'पूँछ' नामक ग्राम की जागीर मिलने से इनका परिवार 'पूंचवाले' के नाम से प्रसिद्ध हुआ। मुख्य रूप से ख्याल गायक थे, परंतु ठुमरी एवं टप्पे भी प्रवीणता से गाते थे।"
+            },
+            {
+                "originalQNumber": 274,
+                "q": "274. मध्यप्रदेश के निम्न खेल स्टेडियम और उनके असंगत स्थान को छाँटिए- / Sort out the following sports stadiums of Madhya Pradesh and their unrelated location-",
+                "options": [
+                    "(a) एशबाग स्टेडियम-जबलपुर/Aishbagh Stadium-Jabalpur",
+                    "(b) नेहरू स्टेडियम-इंदौर / Nehru Stadium-Indore",
+                    "(c) रूपसिंह स्टेडियम-ग्वालियर/Roop Singh Stadium- Gwalior",
+                    "(d) तात्या टोपे स्टेडियम-भोपाल / Tatya Tope Stadium Bhopal"
+                ],
+                "correct": 0,
+                "solution": "ऐशबाग स्टेडियम मध्यप्रदेश के भोपाल जिले में स्थित हैं। ऐशबाग स्टेडियम में कई राष्ट्रीय एवं अंतर्राष्ट्रीय खेल आयोजित होते हैं जिनमें से हॉकी के लिए ऐशबाग प्रमुख रूप से प्रसिद्ध है।"
+            },
+            {
+                "originalQNumber": 275,
+                "q": "275. मध्यप्रदेश कला परिषद की स्थापना कब की गई थी? / When the Madhya Pradesh Kala Parishad was established?",
+                "options": [
+                    "(a) 1962",
+                    "(b) 1963",
+                    "(c) 1964",
+                    "(d) 1952"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश में कला परिषद की स्थापना 1952 में की गई थी। इसे मध्यप्रदेश में मनोरंजन के लिये स्थापित किया गया था।\nमध्यप्रदेश साहित्य परिषद की स्थापना- 1954\nमध्यप्रदेश अभिलेख परिषद की स्थापना - 1956"
+            },
+            {
+                "originalQNumber": 276,
+                "q": "276. मध्यप्रदेश का पहला खेल क्लब बना था? / When the first sports club of Madhya Pradesh was formed?",
+                "options": [
+                    "(a) 1980 में / In 1980",
+                    "(b) 1890 में / In 1890",
+                    "(c) 1900 में / In 1900",
+                    "(d) 1910 में / In 1910"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश का पहला खेल क्लब क्रिकेट का था। जो पारसी क्लब के नाम से 1890 में इंदौर में स्थापित किया गया था।"
+            },
+            {
+                "originalQNumber": 277,
+                "q": "277. बजरंगी प्रसाद किस खेल से संबंधित हैं? / Bajrangi Prasad is related to which sport?",
+                "options": [
+                    "(a) हॉकी / Hockey",
+                    "(b) कबड्डी / Kabaddi",
+                    "(c) वशु / Vashu",
+                    "(d) तैराकी / Swimming"
+                ],
+                "correct": 3,
+                "solution": "अंतर्राष्ट्रीय तैराक कैप्टन बजरंगी प्रसाद ने यहाँ तैराकी सीखी थी। इसके बाद उन्होंने पूरी दुनिया में भारत का नाम रोशन किया था।"
+            },
+            {
+                "originalQNumber": 278,
+                "q": "278. कालीदास सम्मान किस क्षेत्र में दिया जाता है? / Kalidas Samman is given in which field?",
+                "options": [
+                    "(a) कला / Art",
+                    "(b) खेल / Sports",
+                    "(c) शांति / Peace",
+                    "(d) चिकित्सा / Peace"
+                ],
+                "correct": 0,
+                "solution": "'कालीदास सम्मान' 1980-81 में स्थापित किया गया था। इस पुरस्कार में, पहले 2 लाख रुपये वर्तमान में कालीदास सम्मान की राशि 5 लाख कर दी है। एक प्रशस्ति पत्र शास्त्रीय संगीत, शास्त्रीय नृत्य, रंगमंच और दृश्य कला के क्षेत्र में प्रस्तुत किया जाता है।"
+            },
+            {
+                "originalQNumber": 279,
+                "q": "279. राष्ट्रीय लता मंगेश्कर पुरस्कार की राशि कितनी है? / What is the amount of National Lata Mangeshkar Award?",
+                "options": [
+                    "(a) दो लाख / Two Lakhs",
+                    "(b) पाँच लाख / Five lakhs",
+                    "(c) एक लाख / One Lakh",
+                    "(d) तीन लाख / Three Lakh"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश की राज्य सरकार ने 1984 में यह पुरस्कार शुरू किया। इस पुरस्कार में 2 लाख रूपये से बढ़ाकर 5 लाख रुपये की राशि साहित्य के क्षेत्र में दिया जाता है।"
+            },
+            {
+                "originalQNumber": 280,
+                "q": "280. राई लोकनृत्य का प्रमुख वाद्ययंत्र है- / The main instrument of Rai folk dance is-",
+                "options": [
+                    "(a) ढोल / Dhol",
+                    "(b) नगाड़ा / Nagara",
+                    "(c) मृदंग / Mridang",
+                    "(d) उपरोक्त सभी / All of the above"
+                ],
+                "correct": 3,
+                "solution": "यह मध्यप्रदेश का राजकीय नृत्य राई है। राई नृत्य मृदगिया प्रधान है जिसमें वाद्य यंत्र के रूप में मृदंग, टिमकी, ढोलक, तारे, ढपली, नगडिया आदि का प्रयोग किया जाता है।"
+            }
+        ];
+        
+        // Data for Test 4 (Q 281-290)
+        const testData4 = [
+            {
+                "originalQNumber": 281,
+                "q": "281. तानसेन सम्मान किस क्षेत्र में दिया जाता है? / Tansen Samman is given in which field?",
+                "options": [
+                    "(a) संगीत / Music",
+                    "(b) अभिनय / Acting",
+                    "(c) लेखन / Writing",
+                    "(d) व्यंग्य / Satire"
+                ],
+                "correct": 0,
+                "solution": "तानसेन सम्मान मध्यप्रदेश शासन द्वारा प्रदान किया जाता है। यह पुरस्कार वर्ष 1980 में स्थापित किया गया था। यह हिन्दुस्तानी शास्त्रीय संगीत के क्षेत्र में प्रदान किया जाता है। राशि 2 लाख रूपये से बढ़ाकर 5 लाख रुपये करने की घोषणा की है।"
+            },
+            {
+                "originalQNumber": 282,
+                "q": "282. तुलसी सम्मान किस क्षेत्र में दिया जाता है? / Tulsi Samman is given in which field?",
+                "options": [
+                    "(a) आदिवासी लोककला क्षेत्र में / In tribal folk art area",
+                    "(b) आदिवासी प्रशासन क्षेत्र में/In tribal administration area",
+                    "(c) आदिवासी सामाजिक कल्याण में / Tribal Social Welfare",
+                    "(d) उपरोक्त सभी / All of the above"
+                ],
+                "correct": 0,
+                "solution": "तुलसी सम्मान पुरस्कार आदिवासी पारंपरिक और लोक कला के क्षेत्र में दिया जाता है। यह पुरस्कार मध्यप्रदेश की राज्य सरकार द्वारा प्रतिवर्ष दिया जाता है।"
+            },
+            {
+                "originalQNumber": 283,
+                "q": "283. निम्न में से कौन सा सुमेलित नहीं है? / Which of the following is not matched?",
+                "options": [
+                    "(a) बरकतउल्लाह विश्वविद्यालय-भोपाल / Barkatullah University - Bhopal",
+                    "(b) हरिसिंह गौर विश्वविद्यालय-सागर / Harisingh Gour University - Sagar",
+                    "(c) रानी दुर्गावती विश्वविद्यालय-जबलपुर / Rani Durgavati University - Jabalpur",
+                    "(d) देवी अहिल्या विश्वविद्यालय-रीवा / DAVV - Rewa"
+                ],
+                "correct": 3,
+                "solution": "देवी अहिल्या विश्वविद्यालय इंदौर जिले में स्थित है। देवी अहिल्या विश्वविद्यालय की स्थापना 1964 में हुई थी।"
+            },
+            {
+                "originalQNumber": 284,
+                "q": "284. मध्यप्रदेश में लहंगी नृत्य किस जनजाति द्वारा किया जाता है? / Lehangi dance is performed by which tribe in Madhya Pradesh Pradesh?",
+                "options": [
+                    "(a) बैगा / Baiga",
+                    "(b) सहरिया / Sahariya",
+                    "(c) भारिया / Bhariya",
+                    "(d) गोंड / Gond"
+                ],
+                "correct": 1,
+                "solution": "लहँगी नृत्य मुख्य रूप से मध्यप्रदेश की सहरिया जनजाति द्वारा किया जाता है।"
+            },
+            {
+                "originalQNumber": 285,
+                "q": "285. निम्न में से कौन-सी घाटी मध्यभारत के पठार में स्थित है? / Which of the following valley is situated in the plateau of Central India?",
+                "options": [
+                    "(a) चम्बल घाटी / Chambal Valley",
+                    "(b) नर्मदा घाटी / Narmada Valley",
+                    "(c) सोनघाटी / Songhati",
+                    "(d) ताप्ती घाटी / Tapti Valley"
+                ],
+                "correct": 0,
+                "solution": "मध्य भारत के पठार में चंबल नदी प्रवाहित होती है। यह पठार 10.7% वर्ग किमी. क्षेत्र में फैला हुआ है। इस पठार को सरसों का पठार भी कहा जाता है।"
+            },
+            {
+                "originalQNumber": 286,
+                "q": "286. कालीदास सम्मान-2018 से किस व्यक्ति को सम्मानित किया गया था? / Who was honored with the Kalidas Samman 2018.",
+                "options": [
+                    "(a) श्रीनिवास / Srinivas",
+                    "(b) कृष्ण अडिग / Krishna Adig",
+                    "(c) शिवा रेड्डी / Siva Reddy",
+                    "(d) एंजेली एला मेनन / Anjolie Ella Menon"
+                ],
+                "correct": 3,
+                "solution": "अंजलि इला मेनन को मध्यप्रदेश सरकार द्वारा दृश्य कला के लिए राष्ट्रीय कालीदास सम्मान पुरस्कार 2018 मिला।"
+            },
+            {
+                "originalQNumber": 287,
+                "q": "287. निम्न में से कौन-सा व्यक्ति अकबर के नौरत्नों में से एक था? / Who among the following was one of the Nauratnas of Akbar?",
+                "options": [
+                    "(a) तानसेन / Tansen",
+                    "(b) हाफिज खाँ / Hafiz Khan",
+                    "(c) राजाभैया पूँछवाले / Rajabhaiya Poonchwala",
+                    "(d) पण्डित कृष्ण राव / Pandit Krishna Rao"
+                ],
+                "correct": 0,
+                "solution": "तानसेन या रामतनु पांडे हिन्दुस्तानी शास्त्रीय संगीत के एक महान ज्ञाता थे। उन्हें सम्राट अकबर के नवरत्नों में भी गिना जाता है। संगीत सम्राट तानसेन की नगरी ग्वालियर के लिए कहावत प्रसिद्ध है कि यहाँ बच्चे रोते हैं, तो सुर में और पत्थर लुढ़कते हैं तो ताल में। इस नगरी ने पुरातन काल से आज तक एक से बढ़कर एक संगीत प्रतिभाएँ संसार को दी हैं।"
+            },
+            {
+                "originalQNumber": 288,
+                "q": "288. 2017 का राष्ट्रीय महात्मा गांधी सम्मान निम्न में से किसे प्रदान किया गया था? / Who among the following was awarded the National Mahatma Gandhi Award for 2017?",
+                "options": [
+                    "(a) गांधी विचार परिषद् / Gandhi Vichar Parishad",
+                    "(b) कस्तूरबा ट्रस्ट / Kasturba Trust",
+                    "(c) बचपन बचाओं आंदोलन / Bachpan Bachao Andolan",
+                    "(d) उपरोक्त में से कोई नहीं / None of the above"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश शासन ने वर्ष 1995 में स्थापित किया है। गांधी सम्मान का मूल प्रयोजन गांधी जी की विचारधारा के अनुसार अहिंसक उपायों द्वारा सामाजिक और आर्थिक क्रांति के क्षेत्र में संस्थागत साधना को सम्मानित और प्रोत्साहित करना है। 2017 में कस्तूरबा ट्रस्ट को महात्मा गांधी सम्मान से सम्मानित किया गया है।"
+            },
+            {
+                "originalQNumber": 289,
+                "q": "289. राजनीति के चाणक्य के नाम से कौन जाना जाता है? / Who is known as the Chanakya of politics?",
+                "options": [
+                    "(a) पं. द्वारिका प्रसाद मिश्र / Pt. Dwarka Prasad Mishra",
+                    "(b) अटल बिहारी वाजपेई / Atal Bihari Vajpai",
+                    "(c) कुशाभाऊ ठाकरे / Kushabhau Thackeray",
+                    "(d) रमेशचन्द्र लोहाटी / Rameshchandra Lohati"
+                ],
+                "correct": 0,
+                "solution": "वे एक साहित्यकार, इतिहासवादी और प्रखर राजनेता के रूप में प्रसिद्ध थे। वे दो बार मध्यप्रदेश के मुख्यमंत्री रह चुके है। मिश्र जी श्रेष्ठ कवि और पत्रकार थे। द्वारका प्रसाद मिश्र जी ने 1921 में 'श्री शारदा' मासिक, 1931 में 'दैनिक लोकमत' और 1947 में साप्ताहिक 'सारथी' का सम्पादन किया।"
+            },
+            {
+                "originalQNumber": 290,
+                "q": "290. माखनलाल चतुर्वेदी राष्ट्रीय पत्रकारिता विश्वविद्यालय की स्थापना कब की गई थी? / When the Makhanlal Chaturvedi National Journalism University was established?",
+                "options": [
+                    "(a) जनवरी 1991 / January 1991",
+                    "(b) मार्च 1988 / March 1988",
+                    "(c) फरवरी 1992 / February 1992",
+                    "(d) दिसम्बर 1980 / December 1980"
+                ],
+                "correct": 0,
+                "solution": "माखनलाल चतुर्वेदी राष्ट्रीय पत्रकारिता एवं संचार विश्वविद्यालय का नाम भारत के विख्यात पत्रकार, कवि और स्वतंत्रता सेनानी, श्री माखनलाल चतुर्वेदी के नाम पर रखा गया है। माखनलाल चतुर्वेदी विश्वविद्यालय की स्थापना 1991 में भोपाल में की गई है।"
+            }
+        ];
+        
+        // Data for Test 5 (Q 291-300)
+        const testData5 = [
+            {
+                "originalQNumber": 291,
+                "q": "291. मध्यप्रदेश के कौन से व्यक्ति हैं जो भारत के राष्ट्रपति एवं उपराष्ट्रपति रह चुके हैं? / Who is the person Madhya Pradesh that has been the President and Vice-President of India?",
+                "options": [
+                    "(a) डॉ. शंकर दयाल शर्मा / Dr. Shankar Dayal Sharma",
+                    "(b) रमेसचन्द्र लोहाटी / Rameshchandra Lohati",
+                    "(c) कैलाश नाथ काटजू / Kailash Nath Katju",
+                    "(d) गोविन्द नारायण सिंह / Govind Narayan Singh"
+                ],
+                "correct": 0,
+                "solution": "स्वतंत्र भारत के नौंवे राष्ट्रपति शंकर दयाल शर्मा का जन्म 19 अगस्त 1918 को मध्यप्रदेश के भोपाल शहर में हुआ था। शंकर दयाल जी ने अपनी शिक्षा देश एवं विदेश के यूनिवर्सिटी से पूरी की थी। शंकर दयाल जी ने शिक्षा की शुरुआत सेंट जॉन कॉलेज से की थी। इसके बाद उन्होंने आगरा यूनिवर्सिटी और इलाहबाद यूनिवर्सिटी से भी शिक्षा ग्रहण की थी। लॉ की पढ़ाई (L.L.M) के लिए वे लखनऊ यूनिवर्सिटी चले गए। यह भारत के उपराष्ट्रपति भी रह चुके।"
+            },
+            {
+                "originalQNumber": 292,
+                "q": "292. प्रसिद्ध बौद्ध स्थल साँची किस नदी के तट पर स्थित है? / The famous Buddhist site Sanchi is situated on the banks of which river?",
+                "options": [
+                    "(a) बेतवा / Betwa",
+                    "(b) सोन / Son",
+                    "(c) क्षिप्रा / Kshipra",
+                    "(d) चम्बल / Chambal"
+                ],
+                "correct": 0,
+                "solution": "सांची मध्यप्रदेश राज्य के रायसेन जिले में बेतवा नदी के तट पर स्थित है। सांची को प्राचीन समय में काकनाद या कानाद के नाम से जाना जाता था। सांची के स्तूप के निर्माण मौर्य शासक अशोक द्वारा बौद्ध धर्म की दीक्षा लेने के बाद करवाया गया। सांची के स्तूप में वेदिका का निर्माण मौर्योत्तर काल में पुष्यमित्र शुंग द्वारा करवाया गया। सांची बौद्ध पर्यटन स्थल के लिए जाना जाता है। सांची पर बुद्ध का प्राचीन स्तूप है यह भारत का सबसे बड़ा बौद्ध स्तूप है। जिसे महान स्तूप कहते हैं। सांची के स्तूप की खोज सन 1818 में जनरल टेलर द्वारा किया गया।"
+            },
+            {
+                "originalQNumber": 293,
+                "q": "293. संगीत का ध्रुपद समारोह मध्यप्रदेश के किस शहर में आयोजित किया जाता है? / Dhrupad Festival of Music is organized in which city of Madhya Pradesh?",
+                "options": [
+                    "(a) खण्डवा / Khandwa",
+                    "(b) श्योपुर / Sheopur",
+                    "(c) पीथमपुर / Pithampur",
+                    "(d) भोपाल / Bhopal"
+                ],
+                "correct": 3,
+                "solution": "ध्रुपद समारोह मध्यप्रदेश के भोपाल में प्रतिवर्ष आयोजित होने वाला एक संगीत समारोह है। ध्रुपद समारोह का आयोजन ध्रुपद संगीत की समृद्ध संस्कृति और परंपरा को मनाने के लिए किया जाता है।"
+            },
+            {
+                "originalQNumber": 294,
+                "q": "294. किस नदी को शासन द्वारा जीवित नदी का दर्जा दिया गया है? / Which river has been given the status of a living river by the government?",
+                "options": [
+                    "(a) गंगा / Ganga",
+                    "(b) नर्मदा / Narmada",
+                    "(c) ताप्ती / Tapti",
+                    "(d) चम्बल / Chambal"
+                ],
+                "correct": 1,
+                "solution": "नर्मदा नदी को 2017 में जीवित नदी का दर्जा दिया गया है। नर्मदा नदी अनुपपूर जिले के अमरकंटक से उद्गम होती है। इसे मध्यप्रदेश की जीवन रेखा भी कहा जाता है। इसकी कुल लम्बाई 1312 किमी. तथा मध्यप्रदेश में 1077 किमी. बहती है।"
+            },
+            {
+                "originalQNumber": 295,
+                "q": "295. जय किसान फसल ऋणमाफी योजना के अंतर्गत सरकार द्वारा कितने रूपये की ऋण माफी की जा रही है? / How much loan waiver is being done by the government under the Jai Kisan Crop Loan Waiver Scheme?",
+                "options": [
+                    "(a) 2 लाख / 2 Lakh",
+                    "(b) 3 लाख / 3 Lakh",
+                    "(c) 4 लाख / 4 Lakh",
+                    "(d) 5 लाख / 5 lakh"
+                ],
+                "correct": 0,
+                "solution": "जय किसान फसल ऋण माफी योजना में राज्य के किसानों को एक प्रकार की आर्थिक मदद सरकार द्वारा दी गयी है। तहत किसानों को 2 लाख तक का कर्ज सरकार द्वारा माफ किया जायेगा। किसान फसल माफी की शुरुआत 5 जनवरी 2019 में की गई थी।"
+            },
+            {
+                "originalQNumber": 296,
+                "q": "296. भावान्तर भुगतान योजना का शुभारंभ किस तारीख से किया गया था ? / Bhavantar Bhugtan Yojana was been launched from which date?",
+                "options": [
+                    "(a) 2017",
+                    "(b) 2019",
+                    "(c) 2016",
+                    "(d) 2018"
+                ],
+                "correct": 0,
+                "solution": "मुख्यमंत्री शिवराज सिंह चौहान ने किसानों को फसल का उचित मूल्य दिलाने के लिए बनाई गई भावांतर भुगतान योजना का शुभारंभ करते हुए कहा, \"यह योजना किसानों के लिए\" सुरक्षा कवच के रूप में कार्य करेगी इस योजना की शुरुआत 16 अक्टूबर 2017 में की गई थी।"
+            },
+            {
+                "originalQNumber": 297,
+                "q": "297. निम्न में से ताप्ती नदी का उद्गम स्त्रोत है- / Which of the following is the origin of Tapti river?",
+                "options": [
+                    "(a) मुलताई / Multai",
+                    "(b) जानापाव / Janapav",
+                    "(c) धजार / Dhazar",
+                    "(d) सिंगार / Singar"
+                ],
+                "correct": 0,
+                "solution": "ताप्ती नदी का उद्गम बैतूल जिले की मुलताई तहसील से हुआ है। इस नदी की कुल लंबाई 724 किमी. है। यह नर्मदा नदी के समान्तर बहती है। इस नदी का प्राचीन नाम सूर्य पुत्री है। यह नदी मध्यप्रदेश की दक्षिणी सीमा का निर्धारण करती है।"
+            },
+            {
+                "originalQNumber": 298,
+                "q": "298. मध्यप्रदेश राजकीय खेल पुरस्कार किस व्यक्ति के नाम पर रखे गए हैं? / Madhya Pradesh State Sports Awards have been named after which person?",
+                "options": [
+                    "(a) प्रभाष जोशी / Prabhash Joshi",
+                    "(b) शरद जोशी / Sharad Joshi",
+                    "(c) लता मंगेश्कर / Lata Mangeshkar",
+                    "(d) किशोर कुमार / Kishore Kumar"
+                ],
+                "correct": 0,
+                "solution": "इस पुरस्कार की स्थापना 2013 में की गई थी। यह मलखम्ब खेल के खिलाड़ियों को दिया जाता है। यह पुरस्कार एक वर्ष में अधिकतम 1 व्यक्ति को प्रदान किया जाता है। प्रथम प्रभाष जोशी पुरस्कार वर्ष 2013 में अजय वक्तारिया को दिया गया था। तथा 2020 में यह पुरस्कार सुश्री वैष्णवी कहार (उज्जैन) को मलखम्ब खेल के लिए दिया गया था। 2022 का यह पुरस्कार उज्जैन के मुजाहिद बैग को दिया गया।"
+            },
+            {
+                "originalQNumber": 299,
+                "q": "299. जलदीप योजना का सम्बद्ध किस वर्ग से है? / Jaldeep Yojana is related to which category?",
+                "options": [
+                    "(a) मछुआरों / Fisherman",
+                    "(b) किसानों / Farmers",
+                    "(c) पर्यावरण प्रेमी / Environment lovers",
+                    "(d) बालिका / Girls"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश सरकार के द्वारा वर्ष 2007 में जलदीप योजना को प्रारंभ किया गया था। सर्वप्रथम इस योजना को खंडवा जिले में नर्मदा नदी पर स्थित इंदिरा सागर जलाशय से शुरू किया गया था। पहले इस योजना को मोबाइल आंगनवाड़ी योजना के नाम से जाना जाता था, लेकिन बाद में इसका नाम परिवर्तित कर जलदीप योजना कर दिया गया। म.प्र. मत्स्य महासंघ नोडल ऐजेन्सी के रूप जलदीप योजना के लिए कार्य करती है। योजना के माध्यम से जलाशयों के मध्य स्थित ग्रुपओं पर अस्थायी रूप से निवास करने वाले और वहाँ के मछुआरों तक पहुँचाया जाये।"
+            },
+            {
+                "originalQNumber": 300,
+                "q": "300. बलराम ताल योजना का प्रारंभ किस वर्ष किया गया था? / In which year the Balram Tal scheme was started?",
+                "options": [
+                    "(a) 2007",
+                    "(b) 2017",
+                    "(c) 2015",
+                    "(d) 2014"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश सरकार ने वर्ष 2007 में \"बलराम ताल\" योजना शुरू की थी, जिसका उद्देश्य इस क्षेत्र में वर्षा जल के संरक्षण द्वारा स्थायी आधार पर कृषि गतिविधियों का समर्थन करना था।"
+            }
+        ];
+
+
+        // State Variables
+        let currentQuestions = [];
+        let currentTestName = "";
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let seconds = 0;
+
+        // DOM Elements
+        const mainHeader = document.getElementById('main-header');
+        const selectionContainer = document.getElementById('selection-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const qText = document.getElementById('question-text');
+        const qNumber = document.getElementById('question-number');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const timerDisplay = document.getElementById('timer');
+        
+        // Result Elements
+        const resultHeader = document.getElementById('result-header');
+        const scoreDisplay = document.getElementById('score');
+        const correctCountDisplay = document.getElementById('correct-count');
+        const incorrectCountDisplay = document.getElementById('incorrect-count');
+        const unansweredCountDisplay = document.getElementById('unanswered-count');
+        const questionGrid = document.getElementById('question-grid');
+        const backToSelectionBtn = document.getElementById('back-to-selection-btn');
+        
+        // Modal Elements
+        const modal = document.getElementById('solution-modal');
+        const closeModalBtn = document.querySelector('.close-btn');
+        const solutionQNumber = document.getElementById('solution-q-number');
+        const solutionQText = document.getElementById('solution-q-text');
+        const solutionYourAns = document.getElementById('solution-your-ans');
+        const solutionCorrectAns = document.getElementById('solution-correct-ans');
+        const solutionExplanation = document.getElementById('solution-explanation');
+
+        // Functions
+        function startTimer() {
+            seconds = 0;
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const secs = String(seconds % 60).padStart(2, '0');
+                timerDisplay.textContent = `Time: ${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function showQuestion(index) {
+            const q = currentQuestions[index];
+            qText.innerHTML = q.q;
+            qNumber.textContent = `Question ${index + 1} of ${currentQuestions.length}`;
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, i) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.innerHTML = option;
+                optionElement.addEventListener('click', () => selectOption(index, i));
+
+                if (userAnswers[index] === i) {
+                    optionElement.classList.add('selected');
+                }
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // Update button states
+            prevBtn.disabled = index === 0;
+            nextBtn.style.display = (index === currentQuestions.length - 1) ? 'none' : 'block';
+            submitBtn.style.display = (index === currentQuestions.length - 1) ? 'block' : 'none';
+        }
+
+        function selectOption(qIndex, oIndex) {
+            userAnswers[qIndex] = oIndex;
+            showQuestion(qIndex); // Re-render to show selection
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            quizContainer.classList.remove('active');
+            resultContainer.classList.add('active');
+            calculateResults();
+        }
+
+        function calculateResults() {
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+
+            for (let i = 0; i < currentQuestions.length; i++) {
+                if (userAnswers[i] === null) {
+                    unanswered++;
+                } else if (userAnswers[i] === currentQuestions[i].correct) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+
+            const score = (correct / currentQuestions.length) * 100;
+            resultHeader.textContent = `${currentTestName} Results`;
+            scoreDisplay.textContent = `${score.toFixed(0)}%`;
+            correctCountDisplay.textContent = correct;
+            incorrectCountDisplay.textContent = incorrect;
+            unansweredCountDisplay.textContent = unanswered;
+
+            populateQuestionGrid();
+        }
+
+        function populateQuestionGrid() {
+            questionGrid.innerHTML = '';
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const q = currentQuestions[i];
+                const item = document.createElement('div');
+                item.classList.add('grid-item');
+                item.textContent = q.originalQNumber;
+                
+                if (userAnswers[i] === null) {
+                    item.classList.add('unanswered');
+                } else if (userAnswers[i] === q.correct) {
+                    item.classList.add('correct');
+                } else {
+                    item.classList.add('incorrect');
+                }
+
+                item.addEventListener('click', () => showSolution(i));
+                questionGrid.appendChild(item);
+            }
+        }
+
+        function showSolution(index) {
+            const q = currentQuestions[index];
+            const userAnsIndex = userAnswers[index];
+            
+            solutionQNumber.textContent = `Question ${q.originalQNumber}`;
+            solutionQText.innerHTML = q.q;
+
+            // Reset classes
+            solutionYourAns.className = 'answer-box';
+
+            if (userAnsIndex === null) {
+                solutionYourAns.textContent = 'You did not answer this question.';
+                solutionYourAns.classList.add('unanswered-ans');
+            } else {
+                solutionYourAns.innerHTML = q.options[userAnsIndex];
+                if (userAnsIndex === q.correct) {
+                    solutionYourAns.classList.add('your-correct');
+                } else {
+                    solutionYourAns.classList.add('your-incorrect');
+                }
+            }
+            
+            solutionCorrectAns.innerHTML = q.options[q.correct];
+            solutionExplanation.innerHTML = q.solution;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        function startQuiz(testData, testName) {
+            currentQuestions = testData;
+            currentTestName = testName;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            seconds = 0;
+            
+            mainHeader.textContent = testName;
+            selectionContainer.classList.remove('active');
+            quizContainer.classList.add('active');
+            resultContainer.classList.remove('active');
+            
+            showQuestion(currentQuestionIndex);
+            startTimer();
+        }
+        
+        function backToSelection() {
+            mainHeader.textContent = "MPGK Mock Tests (Q 251-300)";
+            resultContainer.classList.remove('active');
+            selectionContainer.classList.add('active');
+        }
+
+        // Event Listeners
+        document.getElementById('start-test-1').addEventListener('click', () => startQuiz(testData1, "Mock Test 1 (Q 251-260)"));
+        document.getElementById('start-test-2').addEventListener('click', () => startQuiz(testData2, "Mock Test 2 (Q 261-270)"));
+        document.getElementById('start-test-3').addEventListener('click', () => startQuiz(testData3, "Mock Test 3 (Q 271-280)"));
+        document.getElementById('start-test-4').addEventListener('click', () => startQuiz(testData4, "Mock Test 4 (Q 281-290)"));
+        document.getElementById('start-test-5').addEventListener('click', () => startQuiz(testData5, "Mock Test 5 (Q 291-300)"));
+
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', submitTest);
+        backToSelectionBtn.addEventListener('click', backToSelection);
+        
+        // Modal listeners
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+    

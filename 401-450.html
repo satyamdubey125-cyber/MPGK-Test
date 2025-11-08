@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPGK Mock Tests (Q 401-450)</title>
+    <!-- All styles are embedded for 100% offline use -->
+    <style>
+        /* Styles are 100% inline, no external requests */
+        :root {
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --correct-color: #28a745;
+            --incorrect-color: #dc3545;
+            --unanswered-color: #f8f9fa;
+            --selected-color: #e0f7fa;
+            --selected-border: #00bcd4;
+            --light-gray: #f1f3f5;
+            --gray-border: #dee2e6;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+        }
+
+        body {
+            /* Font stack will fall back to system fonts */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+        }
+
+        #app-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .header-bar {
+            padding: 1.5rem 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .header-bar h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            text-align: center;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            display: none;
+            padding: 2rem;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        /* --- Selection Container --- */
+        #selection-container h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--text-dark);
+        }
+        
+        #test-selection-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .test-select-btn {
+            width: 100%;
+            padding: 1.25rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--primary-color);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .test-select-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .test-select-btn small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+
+        /* --- Quiz Container --- */
+        #question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        #question-number {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        #timer {
+            font-size: 1.1rem;
+            font-weight: 600;
+            background-color: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        #question-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            white-space: pre-line;
+        }
+
+        #options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            background-color: var(--light-gray);
+        }
+
+        .option.selected {
+            background-color: var(--selected-color);
+            border-color: var(--selected-border);
+            color: #004a55;
+            box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.3);
+        }
+
+        #navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-border);
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:disabled {
+            background-color: var(--gray-border);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        #prev-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+        #prev-btn:not(:disabled):hover {
+            background-color: #5a6268;
+        }
+        
+        #next-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        #next-btn:not(:disabled):hover {
+            background-color: var(--primary-hover);
+        }
+
+        #submit-btn {
+            background-color: var(--incorrect-color);
+            color: white;
+            display: none; /* Shown on last question */
+        }
+        #submit-btn:not(:disabled):hover {
+            background-color: #c82333;
+        }
+
+        /* --- Result Container --- */
+        #result-header {
+            text-align: center;
+        }
+        #result-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-item {
+            background-color: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .summary-item h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        
+        .summary-item p {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        #score { color: var(--primary-color); }
+        #correct-count { color: var(--correct-color); }
+        #incorrect-count { color: var(--incorrect-color); }
+
+        #question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-item {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-border);
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .grid-item:hover {
+            transform: scale(1.1);
+        }
+
+        .grid-item.correct {
+            background-color: var(--correct-color);
+            color: white;
+            border-color: var(--correct-color);
+        }
+        .grid-item.incorrect {
+            background-color: var(--incorrect-color);
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        .grid-item.unanswered {
+            background-color: var(--unanswered-color);
+        }
+
+        #back-to-selection-btn {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* --- Solution Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: #aaa;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        #solution-q-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            white-space: pre-line;
+            background-color: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .answer-box {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .answer-box.your-correct {
+             background-color: #d4edda;
+             border: 1px solid #c3e6cb;
+             color: #155724;
+        }
+        
+        .answer-box.your-incorrect {
+             background-color: #f8d7da;
+             border: 1px solid #f5c6cb;
+             color: #721c24;
+        }
+
+        .answer-box.correct-ans {
+             background-color: #d4edda;
+             border: 1px solid #c3e6cb;
+             color: #155724;
+        }
+        
+        .answer-box.unanswered-ans {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+        }
+        
+        #solution-explanation {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-border);
+            background-color: #fdfdfd;
+            padding: 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            white-space: pre-line; /* Preserve line breaks in solution */
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+            #app-container {
+                margin: 10px auto;
+                width: 100%;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .header-bar {
+                padding: 1rem;
+            }
+            .header-bar h1 {
+                font-size: 1.25rem;
+            }
+            #question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            #question-text {
+                font-size: 1.1rem;
+            }
+            .nav-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            .modal-content {
+                margin: 5% auto;
+                width: 95%;
+                padding: 1.5rem;
+            }
+            .close-btn {
+                top: 0.5rem;
+                right: 1rem;
+            }
+            .test-select-btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- Header -->
+        <div class="header-bar">
+            <h1 id="main-header">MPGK Mock Tests (Q 401-450)</h1>
+        </div>
+
+        <!-- Test Selection Container -->
+        <div id="selection-container" class="container active">
+            <h2>Select a Mock Test</h2>
+            <div id="test-selection-grid">
+                <button id="start-test-1" class="test-select-btn">
+                    Mock Test 1 <small>(Questions 401-410)</small>
+                </button>
+                <button id="start-test-2" class="test-select-btn">
+                    Mock Test 2 <small>(Questions 411-420)</small>
+                </button>
+                <button id="start-test-3" class="test-select-btn">
+                    Mock Test 3 <small>(Questions 421-430)</small>
+                </button>
+                <button id="start-test-4" class="test-select-btn">
+                    Mock Test 4 <small>(Questions 431-440)</small>
+                </button>
+                <button id="start-test-5" class="test-select-btn">
+                    Mock Test 5 <small>(Questions 441-450)</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="container">
+            <div id="question-header">
+                <span id="question-number">Question 1 of 10</span>
+                <span id="timer">Time: 00:00</span>
+            </div>
+            <div id="question-text">Loading question...</div>
+            <div id="options-container"></div>
+            <div id="navigation-buttons">
+                <button id="prev-btn" class="nav-btn">Previous</button>
+                <button id="submit-btn" class="nav-btn">Submit Test</button>
+                <button id="next-btn" class="nav-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Result Container -->
+        <div id="result-container" class="container">
+            <h2 id="result-header">Test Results</h2>
+            <div id="result-summary">
+                <div class="summary-item">
+                    <h3>Score</h3>
+                    <p id="score">0%</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Correct</h3>
+                    <p id="correct-count">0</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Incorrect</h3>
+                    <p id="incorrect-count">0</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Unanswered</h3>
+                    <p id="unanswered-count">0</p>
+                </div>
+            </div>
+            <h3>Review Your Answers</h3>
+            <p>Click on a question number to see the solution.</p>
+            <div id="question-grid"></div>
+            <button id="back-to-selection-btn" class="nav-btn">Back to Test Selection</button>
+        </div>
+    </div>
+
+    <!-- Solution Modal -->
+    <div id="solution-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="solution-q-number">Question 401</h3>
+            <div id="solution-q-text"></div>
+            
+            <h4>Your Answer:</h4>
+            <div id="solution-your-ans" class="answer-box"></div>
+            
+            <h4>Correct Answer:</h4>
+            <div id="solution-correct-ans" class="answer-box correct-ans"></div>
+            
+            <h4>Explanation:</h4>
+            <div id="solution-explanation"></div>
+        </div>
+    </div>
+
+    <!-- All JavaScript is embedded for 100% offline use -->
+    <script>
+        // Data for Test 1 (Q 401-410)
+        const testData1 = [
+            {
+                "originalQNumber": 401,
+                "q": "401. मध्यप्रदेश की राजकीय मछली कौनसी है। / Which is the state fish of Madhya Pradesh?",
+                "options": [
+                    "(a) कतला / Katla",
+                    "(b) एंजेल्फिश / Angelfish",
+                    "(c) महाशीर / Mahashir",
+                    "(d) रोहू / Rohu"
+                ],
+                "correct": 2,
+                "solution": "महाशीर को राज्य मछली घोषित किया गया है नर्मदा नदी में इसकी संख्या बहुतायत में पाई जाती हैं लेकिन बांध के निर्माण के कारण इसकी संख्या तेजी से घटती जा रही है इसे टाइगर ऑफ रिवर भी कहा जाता है। इसका वैज्ञानिक नाम टौर प्यूटिटौरा है।"
+            },
+            {
+                "originalQNumber": 402,
+                "q": "402. जंतर-मंतर वैधशाला का निर्माण; मध्यप्रदेश में कहाँ पर किया गया है। / Construction of Jantar Mantar Hospital; Where has it been done in Madhya Pradesh.",
+                "options": [
+                    "(a) उज्जैन / Ujjain",
+                    "(b) भोपाल / Bhopal",
+                    "(c) विदिशा / Vidisha",
+                    "(d) चित्रकूट / Chitrakoot"
+                ],
+                "correct": 0,
+                "solution": "जंतर-मंतर वैधशाला मध्यप्रदेश के उज्जैन में जयपुर के राजा सवाई जयसिंह ने निर्माण करवाया था।"
+            },
+            {
+                "originalQNumber": 403,
+                "q": "403. मध्यप्रदेश के बुन्देलखण्ड में किस वंश के शासकों द्वारा शासन किया गया था। / Which dynasty's rulers ruled the Bundelkhand of Madhya Pradesh?",
+                "options": [
+                    "(a) चंदेल वंश / Chandela dynasty",
+                    "(b) परमार वंश / Parmar dynasty",
+                    "(c) कलचुरी वंश / Kalachuri dynasty",
+                    "(d) यादव वंश / Yadav dynasty"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश के बुन्देल खंड पर चन्देल वंश के शासको का शासन था उनके समय इस क्षेत्र को जैजाक भुक्ति कहा जाता था। इसकी स्थापना नन्नुक नामक व्यक्ति द्वारा की गई थी।"
+            },
+            {
+                "originalQNumber": 404,
+                "q": "404. मध्यप्रदेश में झण्डा सत्याग्रह कहाँ से आरंभ हुआ था? / Where did the Jhanda Satyagraha start in Madhya Pradesh?",
+                "options": [
+                    "(a) बैतुल / Betul",
+                    "(b) जबलपुर / Jabalpur",
+                    "(c) सीहोर / Sehore",
+                    "(d) कटनी / Katni"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश के जबलपुर में 1923 में झण्डा सत्याग्रह आरंभ हुआ था इसमें राष्ट्रीय ध्वज फहराने के मामले में पण्डित सुन्दरलाल को कारावास की सजा हुई।"
+            },
+            {
+                "originalQNumber": 405,
+                "q": "405. मध्यप्रदेश में सर्वाधिक सिंचाई किस स्त्रोत द्वारा की जाती है। / By which source maximum irrigation is done in Madhya Pradesh?",
+                "options": [
+                    "(a) तालाबों के द्वारा / by Talabo",
+                    "(b) नहरों के द्वारा / Through canals",
+                    "(c) कुओं एवं नलकूप के द्वारा / By wells and tube wells",
+                    "(d) नालों के द्वारा / by drains"
+                ],
+                "correct": 2,
+                "solution": "मध्यप्रदेश में सर्वाधिक सिंचाई कुओं व नलकूपों से मध्यप्रदेश के मालवा के पठार में की जाती है।"
+            },
+            {
+                "originalQNumber": 406,
+                "q": "406. मध्यप्रदेश की पहली नहर कौन सी निर्मित की गई थी। / Which was the first canal of Madhya Pradesh built?",
+                "options": [
+                    "(a) बारना नहर / Barna Canal",
+                    "(b) चंबल नहर / Chambal Canal",
+                    "(c) केन नहर / Cane Canal",
+                    "(d) वैनगंगा नहर / Wainganga Canal"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश की पहली नहर 1923 में बालाघाट जिले में बनाई गई थी। इसका नाम बैनगंगा नहर है।"
+            },
+            {
+                "originalQNumber": 407,
+                "q": "407. मध्यप्रदेश के बालाघाट व सिवनी जिलों में किस स्त्रोत द्वारा सर्वाधिक सिंचाई की जाती है। / Which source provides maximum irrigation in Balaghat and Seoni districts of Madhya Pradesh?",
+                "options": [
+                    "(a) तालाबों के द्वारा / by Ponds",
+                    "(b) नहरों के द्वारा / by canals",
+                    "(c) कुओं एवं नलकूप के द्वारा / By wells and tube wells",
+                    "(d) नालों के द्वारा / by drains"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश के बालाघाट व सिवनी जिलों में तालाबों के द्वारा सर्वाधिक सिंचाई होती है।"
+            },
+            {
+                "originalQNumber": 408,
+                "q": "408. मध्यप्रदेश की अन्तरघाटी परियोजना कौनसी है। / Which is the inter-valley project of Madhya Pradesh?",
+                "options": [
+                    "(a) बावनथडी परियोजना / Bawanthadi Project",
+                    "(b) थावर परियोजना / Thavar Project",
+                    "(c) केन परियोजना / Kane Project",
+                    "(d) चोरल परियोजना / Choral Project"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश की अन्तरघाटी परियोजना चोरल परियोजना हैं। जो चोरल नदी पर निर्मित की गई है। यह चंबल की सहायक नदी है।"
+            },
+            {
+                "originalQNumber": 409,
+                "q": "409. किस शहर में तुलसी वन तैयार किया जाएगा? / Tulsi Van will be prepared in which city?",
+                "options": [
+                    "(a) उज्जैन / Ujjain",
+                    "(b) सागर / Sagar",
+                    "(c) भोपाल / Bhopal",
+                    "(d) इंदौर / Indore"
+                ],
+                "correct": 2,
+                "solution": "मध्यप्रदेश के भोपाल शहर में तुलसी की मांग बढ़ती जा रही है इसको देखते हुए सामाजिक वानिकी विभाग द्वारा तुलसी वन लगाने का निर्णय लिया गया है। आमतौर पर मिलने वाली तुलसी के अलावा विमला, सौंफ, अफ्रीकन, अमेरिकन सहित 67 प्रजाति की तुलसी लगाई जाएगी।"
+            },
+            {
+                "originalQNumber": 410,
+                "q": "410. गुजरात में आयोजित 36 वें राष्ट्रीय खेल-2022 में; देश में मध्यप्रदेश ने कौन-सा स्थान प्राप्त किया था? / What position did Madhya Pradesh get in the country in the 36th National Games-2022 held in Gujarat?",
+                "options": [
+                    "(a) पहला / First",
+                    "(b) तीसरा / Third",
+                    "(c) पांचवा / Fifth",
+                    "(d) सातवां / Seventh"
+                ],
+                "correct": 3,
+                "solution": "36वें राष्ट्रीय खेलों का सम्पन्न हो रहा है। अपने 36वें संस्करण में, गुजरात ने 2022 में पहली बार राष्ट्रीय खेलों की मेजबानी की। ... देश में मध्यप्रदेश ने सातवाँ स्थान हासिल किया। मध्यप्रदेश के खिलाड़ियों द्वारा 20 गोल्ड मेडल, 25 सिल्वर मेडल और 21 कांस्य मेडल जीतकर कुल 66 पदक जीते।"
+            }
+        ];
+        
+        // Data for Test 2 (Q 411-420)
+        const testData2 = [
+            {
+                "originalQNumber": 411,
+                "q": "411. किस राज्य ने हॉकी खेलों इंडिया यूथ गेम्स-2022 के लिए पुरूष अंडर-18 क्वालीफायर खिताब जीत लिया है? / Which state has won the Men's Under-18 qualifier title for the Khelo India Youth Games-2022 in Hockey?",
+                "options": [
+                    "(a) मध्यप्रदेश / Madhya Pradesh",
+                    "(b) हरियाणा / Haryana",
+                    "(c) झारखंड / Jharkhand",
+                    "(d) ओडिशा / Odisha"
+                ],
+                "correct": 0,
+                "solution": "मध्य प्रदेश ने हॉकी खेलो इंडिया यूथ गेम्स 2022 पुरुष अंडर-18 का खिताब जीता।"
+            },
+            {
+                "originalQNumber": 412,
+                "q": "412. मध्यप्रदेश में सर्वाधिक वर्षा किस स्थान पर होती है। / Which place receives maximum rainfall in Madhya Pradesh?",
+                "options": [
+                    "(a) पंचमढ़ी / Panchmarhi",
+                    "(b) शिवपुरी / Shivpuri",
+                    "(c) नीमच / Neemuch",
+                    "(d) उज्जैन / Ujjain"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश में सर्वाधिक वर्षा होशंगाबाद के पंचमढ़ी में लगभग 199 c.m. होती है। तथा मध्यप्रदेश में औसतन वर्षा 112 c.m. होती है।"
+            },
+            {
+                "originalQNumber": 413,
+                "q": "413. वर्ष 2022 में मध्यप्रदेश के किस राष्ट्रीय उद्यान में बौद्ध धर्म के महायान सम्प्रदाय से संबंधित दूसरी एवं पाँचवीं शताब्दी की 26 बौद्ध गुफाएँ प्राप्त हुई हैं? / In the year 2022, in which national park of Madhya Pradesh, 26 Buddhist caves... have been found?",
+                "options": [
+                    "(a) बांधवगढ़ राष्ट्रीय उद्यान / Bandhavgarh National Park",
+                    "(b) कूनो राष्ट्रीय उद्यान / Kuno National Park",
+                    "(c) माधव राष्ट्रीय उद्यान / Madhav National Park",
+                    "(d) पन्ना राष्ट्रीय उद्यान / Panna National Park"
+                ],
+                "correct": 0,
+                "solution": "भारतीय पुरातात्विक सर्वेक्षण के अनुसार मध्यप्रदेश के उमरिया जिले के बांधवगढ़ टाइगर रिजर्व में बौद्ध और हिन्दू धर्म से जुड़े प्राचीन स्मारकों की खोज की गयी। इस खोज के दौरान 26 मंदिर, 26 गुफाएँ, दो मठ, 24 शिलालेख, 46 मूतियाँ, अन्य बिखरे हुए अवशेष और 19 जल संरचनाएँ दर्ज की गई।"
+            },
+            {
+                "originalQNumber": 414,
+                "q": "414. सतपुड़ा पर्वत श्रृंखला किस जिले में नहीं पाई जाती है? / Satpura mountain range is not found in which district?",
+                "options": [
+                    "(a) खण्डवा / Khandwa",
+                    "(b) बैतूल / Betul",
+                    "(c) छिंदवाड़ा / Chhindwara",
+                    "(d) सागर / Sagar"
+                ],
+                "correct": 3,
+                "solution": "सतपुड़ा पर्वत माला श्रृंखला सागर जिले में नहीं पायी जाती है। यह विंध्य पर्वत श्रृंखला के बीच स्थित यह जिला पुराने समय से ही मध्य भारत का एक महत्वपूर्ण केंद्र रहा है।"
+            },
+            {
+                "originalQNumber": 415,
+                "q": "415. जानापाव, सिंगार तथा धाजारी चोटी किस पठार में स्थित है? / Javapav, Sigar and Dhajari peaks are situated in which plateau?",
+                "options": [
+                    "(a) रीवा-पन्ना के पठार / Plateau of Rewa-Panna",
+                    "(b) बुंदेलखण्ड के पठार / Bundelkhand's Plateau",
+                    "(c) बघेलखण्ड के पठार / Baghelkhand's Plateau",
+                    "(d) मालवा के पठार / Malwa's Plateau"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश का सबसे बड़ा पठार मालवा का पठार है। इसी पठार में सिंगार (881), जानापाव पहाड़ी (854), धजारी (810) चोटियाँ स्थित है। इस पठार को गेहूँ की डलिया भी कहते हैं।"
+            },
+            {
+                "originalQNumber": 416,
+                "q": "416. मध्यप्रदेश में प्रथम वित्त आयोग का गठन कब हुआ था? / When was the first Finance Commission constitued in Madhya Pradesh?",
+                "options": [
+                    "(a) जुलाई, 1993 / July, 1993",
+                    "(b) जुलाई, 1994 / July, 1994",
+                    "(c) जुलाई, 1996 / July, 1996",
+                    "(d) जुलाई, 1995 / July, 1995"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश में प्रथम राज्य वित्त आयोग का गठन जुलाई, 1995 में किया गया।"
+            },
+            {
+                "originalQNumber": 417,
+                "q": "417. मध्यप्रदेश की खिलाड़ी इशिका चौधरी का संबंध किस खेल से है? / Player of Madhya Pradesh Ishika Chowdhary is related to which sport?",
+                "options": [
+                    "(a) हॉकी / Hockey",
+                    "(b) कुश्ती / Wrestling",
+                    "(c) बॉक्सिंग / Boxing",
+                    "(d) क्रिकेट / Cricket"
+                ],
+                "correct": 0,
+                "solution": "भारतीय जूनियर महिला हॉकी टीम की इशिका चौधरी को मध्यप्रदेश सरकार द्वारा एकलव्य पुरस्कार से सम्मानित किया गया। चौधरी ने 2011 में 11 वर्ष की उम्र में खेलना शुरू किया।"
+            },
+            {
+                "originalQNumber": 418,
+                "q": "418. 20 सितम्बर, 2022 को मध्यप्रदेश में मुख्यमंत्री डेयरी प्लस योजना का शुभारंभ किया गया था। इस योजना के अंतर्गत प्रदेश के किन 3 जिलों का चयन किया गया था? / On September 20, 2022. the Chief Minister Dairy Plus Scheme was launched...",
+                "options": [
+                    "(a) सीहोर, विदिशा एवं रायसेन / Sehore, Vidisha & Raisen",
+                    "(b) सीहोर, भोपाल एवं रायसेन / Sehore, Bhopal & Raisen",
+                    "(c) सीहोर, इंदौर एवं जबलपुर / Sehore, Indore and Jabalpur",
+                    "(d) सीहोर, रायसेन एवं सतना / Sehore, Raisen and Satna"
+                ],
+                "correct": 0,
+                "solution": "सितम्बर, 2022 को मध्यप्रदेश में मुख्यमंत्री डेयरी प्लस योजना पायलेट प्रॉजेक्ट के तौर पर प्रदेश के तीन जिले सीहोर, विदिशा और रायसेन में शुरू की गई है। पहले से ही पशुपालन का कार्य कर रहे पशुपालकों को मुख्यमंत्री डेयरी प्लस योजना के तहत दो मुर्रा भैंस उपलब्ध कराई जा रही है।"
+            },
+            {
+                "originalQNumber": 419,
+                "q": "419. मध्यप्रदेश में जैविक महोत्सव कहाँ पर मनाया जा रहा है? / Where the Jaivik Festial is being celebrated in Madhya Pradesh?",
+                "options": [
+                    "(a) जबलपुर / Jabalpur",
+                    "(b) ग्वालियर / Gwalior",
+                    "(c) भोपाल / Bhopal",
+                    "(d) इंदौर / Indore"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश के इंदौर जिले में तीन दिनों के जैविक महोत्सव की शुरुआत हो चुकी है। इसमें जी-20 समिट (G-20 Summits) के संबंध में चर्चा की जा रही। महोत्सव का मुख्य उद्देश्य स्वच्छ भारत के साथ स्वस्थ भारत भी है।"
+            },
+            {
+                "originalQNumber": 420,
+                "q": "420. 24 अगस्त, 2022 को मध्यप्रदेश के किस प्रसिद्ध पर्यटन स्थल को बेस्ट डेस्टिनेशन हैरिटेज अवार्ड से सम्मानित किया गया था? / Which famous tourist destination of Madhya Pradesh was honored with the Best Destination Heritage Award on 24 August, 2022?",
+                "options": [
+                    "(a) माण्डू / Mandu",
+                    "(b) मैहर / Maihar",
+                    "(c) खजुराहो / Khajuraho",
+                    "(d) ओरछा / Orchha"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश के प्रसिद्ध पर्यटन स्थल 'मांडू' को 24 अगस्त, 2022 को नई दिल्ली में आयोजित 19 वें वार्षिक आउटलुक ट्रैवलर अवाईस समारोह में सर्वश्रेष्ठ विरासत गंतव्य के लिए आउटलुक ट्रैवलर जूरी अवार्ड से सम्मानित किया गया है।"
+            }
+        ];
+        
+        // Data for Test 3 (Q 421-430)
+        const testData3 = [
+            {
+                "originalQNumber": 421,
+                "q": "421. मुख्यमंत्री द्वारा कैथ लेब का लोकार्पण किस जिले में किया गया है? / The cath lab has been inaugurated by the Chief Minister in which district?",
+                "options": [
+                    "(a) इंदौर / Indore",
+                    "(b) ग्वालियर / Gwalior",
+                    "(c) जबलपुर / Jabalpur",
+                    "(d) भोपाल / Bhopal"
+                ],
+                "correct": 1,
+                "solution": "जीवाजी राव विश्वविद्यालय, मध्यप्रदेश के ग्वालियर जिले में आयोजित कार्यक्रम में मुख्यमंत्री शिवराज सिंह चौहान शामिल हुए। इस दौरान उन्होंने आरोग्यधाम चिकित्सालय के नवनिर्मित 'कैथ लैब' का लोकार्पण किया।"
+            },
+            {
+                "originalQNumber": 422,
+                "q": "422. मध्यप्रदेश में विकास यात्रा का शुभारंभ कहाँ से किया गया है? / The Vikas Yatra has been started in Madhya Pradesh from where?",
+                "options": [
+                    "(a) सागर / Sagar",
+                    "(b) भिंड / Bhind",
+                    "(c) जबलपुर / Jabalpur",
+                    "(d) इंदौर / Indore"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश के भिंड जिले में मुख्यमंत्री शिवराज सिंह चौहान, मध्यप्रदेश 'विकास यात्रा' का किया शुभारंभ व विकास कार्यों की सौगात दी एवं मुख्यमंत्री जनसेवा अभियान के अंतर्गत 125 विकास कार्यों का भूमिपूजन एवं लोकार्पण कर संबोधन किया।"
+            },
+            {
+                "originalQNumber": 423,
+                "q": "423. मध्यप्रदेश में 25 नवंबर, 2021 से प्रारंभ ऊर्जा साक्षरता अभियान में मध्यप्रदेश का कौन-सा जिला अग्रणी है? / Which district of Madhya Pradesh is leading in the Energy Literacy Campaign starting from 25 November, 2021...?",
+                "options": [
+                    "(a) भोपाल / Bhopal",
+                    "(b) शाजापुर / Shajapur",
+                    "(c) सतना / Satna",
+                    "(d) रीवा / Rewa"
+                ],
+                "correct": 1,
+                "solution": "25 नवंबर 2021 को मध्यप्रदेश के शाजापुर जिले से ऊर्जा साक्षरता अभियान की शुरूआत की थी। शुरुआत से ही शाजापुर जिला ऊर्जा साक्षरता पंजीयन में पहले स्थान पर बना हुआ है।"
+            },
+            {
+                "originalQNumber": 424,
+                "q": "424. संजय गांधी ताप विद्युत परियोजना की स्थापना उमरिया में किस वर्ष की गई थी? / In which year; Sanjay Gandhi thermal power project was established in Umaria?",
+                "options": [
+                    "(a) 1988",
+                    "(b) 1993",
+                    "(c) 1995",
+                    "(d) 1996"
+                ],
+                "correct": 1,
+                "solution": "संजय गांधी ताप विद्युत संयंत्र मध्यप्रदेश के उमरिया जिले में है। संजय गांधी थर्मल पावर प्लांट की क्षमता 1,340.00 मेगावाट है। इस बिजली घर की पहली इकाई को मार्च 1993 में चालू किया गया था।"
+            },
+            {
+                "originalQNumber": 425,
+                "q": "425. पनगुडरिया से क्या प्राप्त हुए हैं- / What have been received from Pangudaria-",
+                "options": [
+                    "(a) शिलालेख / inscription",
+                    "(b) पाषाण उपकरण / stone tools",
+                    "(c) गुफा / cave",
+                    "(d) इनमें से कोई नहीं / None of these"
+                ],
+                "correct": 0,
+                "solution": "मौर्य सम्राट अशोक के लघु शिलालेखों को म.प्र. के 5 स्थानों यथा-रूपनाथ, गुर्जरा, सारोमारो, साँची व पनगुड़रिया से प्राप्त किए हैं। पनगुडरिया शिलालेख मध्यप्रदेश के सीहोर जिले में स्थित है।"
+            },
+            {
+                "originalQNumber": 426,
+                "q": "426. मध्यप्रदेश से प्राप्त किस अभिलेख में; गुप्त वंश को घटोत्कच वंश कहा गया है? / In which inscription received from Madhya Pradesh; Where is the Ghatotkach dynasty of the Gupta dynasty?",
+                "options": [
+                    "(a) तुमैन / Tumain",
+                    "(b) उदयगिरि / Udayagiri",
+                    "(c) सुपिया / Supiya",
+                    "(d) इनमें से कोई नहीं / None of these"
+                ],
+                "correct": 2,
+                "solution": "म.प्र. के रीवा जिले के सुपिया से स्कन्दगुप्त के शासनकाल का एक अभिलेख प्राप्त हुआ है। इस अभिलेख में गुप्त वंश को 'घटोत्कच' वंश कहा गया है।"
+            },
+            {
+                "originalQNumber": 427,
+                "q": "427. मध्यप्रदेश से हिन्द-यूनानी शासक मिनाण्डर के सिक्के कहाँ से मिले हैं? / Where were the coins of Indo-Greek ruler Minander found from Madhya Pradesh?",
+                "options": [
+                    "(a) मण्डला से / Mandla",
+                    "(b) जबलपुर से / Jabalpur",
+                    "(c) सीधी से / Sidhi",
+                    "(d) बालाघाट से / Balaghat"
+                ],
+                "correct": 3,
+                "solution": "हिन्द-यूनानी शासकों का मध्यप्रदेश के निश्चित प्रमाण नहीं है, लेकिन प्रदेश के बालाघाट जिले से हिन्द-यूनानी शासक मिनाण्डर के सिक्के प्राप्त हुए हैं।"
+            },
+            {
+                "originalQNumber": 428,
+                "q": "428. खजुराहों के अधिकांश प्रसिद्ध मन्दिरों का निर्माण किस चन्देल शासक के समय किया गया ? / The famous temples of Khajuraho were built during the time of which Chandella ruler?",
+                "options": [
+                    "(a) गण्ड / Gand",
+                    "(b) धंग / Dhang",
+                    "(c) हर्ष / Harsh",
+                    "(d) यशोवर्मन / Yashovarman"
+                ],
+                "correct": 1,
+                "solution": "खजुराहों के अधिकांश मंदिरों का निर्माण चंदेल शासक धंग के शासन काल में हुआ। विश्वनाथ, बैद्यनाथ आदि मंदिर बनवाये। जबकि यशोवर्मन ने खजुराहों के प्रसिद्ध विष्णु मंदिर का निर्माण कराया।"
+            },
+            {
+                "originalQNumber": 429,
+                "q": "429. इंदौर का सराफा काण्ड कब हुआ ? / When did the bullion incident of Indore happen?",
+                "options": [
+                    "(a) अगस्त, 1942 / August, 1942",
+                    "(b) मार्च, 1942 / March, 1942",
+                    "(c) सितम्बर, 1942 / September, 1942",
+                    "(d) मई, 1942 / May, 1942"
+                ],
+                "correct": 2,
+                "solution": "सितम्बर 1942 को इंदौर के सराफा में सत्याग्रह के दौरान पुलिस ने लाठी चार्ज किया, उसके बाद गोलियाँ चलायी। इसमें मगनलाल ओसवाल को गोली लगी थी।"
+            },
+            {
+                "originalQNumber": 430,
+                "q": "430. भोपाल में प्रजामण्डल की स्थापना कहाँ की गई? / Where was Prajamandal established in Bhopal?",
+                "options": [
+                    "(a) 1938",
+                    "(b) 1922",
+                    "(c) 1939",
+                    "(d) 1930"
+                ],
+                "correct": 0,
+                "solution": "म.प्र. की वर्तमान राजधानी भोपाल में सन् 1938 में भोपाल प्रजा मण्डल की स्थापना की गई। जमनालाल बजाज और हरिभाऊ उपाध्याय मध्य भारत और राजस्थान प्रजामण्डल के काम के लिए उत्तरदायी बनाए गए।"
+            }
+        ];
+        
+        // Data for Test 4 (Q 431-440)
+        const testData4 = [
+            {
+                "originalQNumber": 431,
+                "q": "431. ग्वालियर के सिंधिया वंश का संस्थापक कौन था? / Who was the founder of the Scindia dynasty of Gwalior?",
+                "options": [
+                    "(a) राणोजी सिंधिया / Ranoji Scindia",
+                    "(b) माधवराज सिंधिया / Madhavraj Scindia",
+                    "(c) जीवाजी / Jiwaji",
+                    "(d) तुकोजी / Tukoji"
+                ],
+                "correct": 0,
+                "solution": "सिंधिया राजवंश राणोजी सिंधिया, जो महाराष्ट्र के सतारा जिले में कान्हेरखेड़ गाँव के पाटिल जानकोजीराव के पुत्र थे। सिंधिया परिवार ने 1947 तक भारत की स्वतंत्रता तक ग्वालियर पर शासन किया।"
+            },
+            {
+                "originalQNumber": 432,
+                "q": "432. भोपाल की पहली महिला शासिका का नाम बताइये ? / Name the first woman ruler of Bhopal?",
+                "options": [
+                    "(a) बेगम शाहजहाँ / Begum Shahjahan",
+                    "(b) बेगम सुल्तान जहान / Begum Sultan Jahan",
+                    "(c) बेगम फतेह बीबी / Begum Fateh Bibi",
+                    "(d) बेगम गौहर कुदसिया / Begum Guahar Qudsia"
+                ],
+                "correct": 3,
+                "solution": "कुदसिया बेगम भोपाल की पहली महिला शासिक थी। जिन्हें गौहर बेगम के नाम से भी जाना जाता है। वह भोपाल की पहली महिला शासिक थी। भोपाल की 8 वीं नवाब गौहर बेगम कुदसिया (1819-1937) द्वारा आबाद लाल पत्थरों से बनी तीन मंजिला बावड़ी स्थापत्य कला का नायाब नमूना है।"
+            },
+            {
+                "originalQNumber": 433,
+                "q": "433. बालाघाट में लांजी का किला किस राजवंश से संबंधित है? / Lanji fort in Balaghat is related to which dynasty?",
+                "options": [
+                    "(a) चंदेल / Chandel",
+                    "(b) गोंड / Gond",
+                    "(c) कलचुरी / Kalachuri",
+                    "(d) मौर्य / Maurya"
+                ],
+                "correct": 1,
+                "solution": "बालाघाट में लांजी का किला गोंड राजवंश से संबंधित है। गोंडी धर्म दर्शन में लांजीगढ़ का एक विशेष महत्व है। लांजीगढ़ से एक किलोमीटर की दूरी पर प्राचीन कोटेश्वर महादेव का देवालय जो काले पत्थरों को तराशकर बनाया गया है। उसकी शिल्पकला भोरम देवगढ़ शैली की हैं। लांजीगढ़ में प्रतिवर्ष चेत्र पूर्णिमा पंचमी को कुंवारा भिमाल का मेला लगता है। इस तरह लांजीगढ़ गोंडो का ऐतिहासिक ही नहीं बल्कि धार्मिक तीर्थ भी है।"
+            },
+            {
+                "originalQNumber": 434,
+                "q": "434. भोपाल बसा है- / Bhopal is situated in-",
+                "options": [
+                    "(a) एक पहाड़ी पर / on a hill",
+                    "(b) सात पहाड़ियों पर / on seven hills",
+                    "(c) दो पहाड़ियों पर / on two hills",
+                    "(d) पाँच पहाड़ियों पर / on five hills"
+                ],
+                "correct": 3,
+                "solution": "म.प्र. की राजधानी भोपाल 75 वर्ग किमी. में फैला एक प्राकृतिक और ऐतिहासिक सौन्दर्य से भरपूर नगर है। झीलों का यह नगर पाँच खूबसूरत पहाड़ियों पर बसा है, जिसे विधिवत् रूप से परमार राजा भोज ने बसाया था। निम्न पहाड़ियाँ श्यामला हिल्स, अरेरा हिल्स, कटारा हिल्स, ईदगाह हिल्स आदि।"
+            },
+            {
+                "originalQNumber": 435,
+                "q": "435. मध्यप्रदेश वन विकास निगम की स्थापना कब की गई? / When was Madhya Pradesh Forest Development Corporation established?",
+                "options": [
+                    "(a) 1974",
+                    "(b) 1972",
+                    "(c) 1975",
+                    "(d) 1973"
+                ],
+                "correct": 2,
+                "solution": "वनों के संरक्षण, संवर्धन व वृद्धि और उसके समुचित दोहन के उद्देश्य से मध्यप्रदेश में 24 जुलाई 1975 को 'मध्यप्रदेश वन विकास निगम' की स्थापना की गई।"
+            },
+            {
+                "originalQNumber": 436,
+                "q": "436. निम्न में से कौन-सा मढ़ई वन में देखा जा सकता है? / Which of the following can be seen in Madhai Forest?",
+                "options": [
+                    "(a) बाघ / tiger",
+                    "(b) भारतीय जंगली भैसा / Indian wild buffalo",
+                    "(c) तेंदुआ / leopard",
+                    "(d) उपरोक्त सभी / All of the above"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश के होशंगाबाद के पर्यटन स्थल मढ़ई वन हैं। दरअसल होशंगाबाद से 60 किमी दूर मढ़ई इलाका बाघ, भारतीय जंगली भैसा, भालू, चीतल, बारहसिंगा, हिरण, सांभर, तेंदुए, नीलगाय, मोर और बंदर जैसे जीवों की चहलकदमी के लिए प्रसिद्ध है।"
+            },
+            {
+                "originalQNumber": 437,
+                "q": "437. मध्यप्रदेश के किस राष्ट्रीय उद्यान में पहाड़ी की चोटी पर जार्ज कैसल भवन बना है? / In which national park of Madhya Pradesh is the George Castle building built on the top of the hill?",
+                "options": [
+                    "(a) पेंच / Pench",
+                    "(b) माधव / Madhav",
+                    "(c) बाँधवगढ़ / Bandhavgarh",
+                    "(d) कान्हा-किसली / Kanha-Kisli"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश का माधव राष्ट्रीय उद्यान में एक पहाड़ी के शिखर पर जार्ज कैसल नामक एक भव्य भवन बना हुआ है। जॉर्ज कैसल महल 1911 में माधवराव सिंधिया द्वारा इंग्लैण्ड के राजा जॉर्ज पंचम के लिए बनवाया गया था।"
+            },
+            {
+                "originalQNumber": 438,
+                "q": "438. मध्यप्रदेश में जंगल-गलियारा योजना के तहत किन दो राष्ट्रीय उद्यानों को जोड़ने पर विचार हुआ है- / Under the Jungle-Corridor scheme in Madhya Pradesh, which two national parts have been considered to be linked-",
+                "options": [
+                    "(a) बाँधवगढ़ - कान्हा किसली / Bandhavgarh - Kanha Kisli",
+                    "(b) कान्हा - सतपुड़ा / Kanha - Satpura",
+                    "(c) पन्ना - माधव / Panna - Madhav",
+                    "(d) बाँधवगढ़ - माधव / Bandhavgarh - Madhav"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश में जंगल गलियारा योजना में बाँधवगढ़ तथा कान्हा-किसली राष्ट्रीय उद्यानों को एक संकरी पट्टी द्वारा सर्वप्रथम जोड़े जाने का प्रस्ताव रखा गया है। इस प्रकार का यह देश में पहला प्रयास हैं।"
+            },
+            {
+                "originalQNumber": 439,
+                "q": "439. साख्य सागर झील किस राष्ट्रीय उद्यान में है? / Sakhya Sagar Lake is in which national park?",
+                "options": [
+                    "(a) पन्ना राष्ट्रीय उद्यान / Panna National Park",
+                    "(b) माधव राष्ट्रीय उद्यान / Madhav National Park",
+                    "(c) संजय राष्ट्रीय उद्यान / Sanjay National Park",
+                    "(d) बाँधवगढ़ राष्ट्रीय उद्यान / Bandhavgarh National Park"
+                ],
+                "correct": 1,
+                "solution": "साख्य सागर झील मध्यप्रदेश के शिवपुरी जिले में स्थित माधव राष्ट्रीय उद्यान में है। 375.230 वर्ग किलोमीटर क्षेत्र में फैले इस उद्यान की एक पहाड़ी की चोटी पर 'जार्ज कैसल' नामक भवन भी बना हुआ है।"
+            },
+            {
+                "originalQNumber": 440,
+                "q": "440. काला हिरण किस स्थान का विशेष आकर्षण है? / Blackbuck is the special attraction of which place?",
+                "options": [
+                    "(a) बगदारा अभ्यारण / Bagdara Sanctuary",
+                    "(b) पेंच नेशनल पार्क / Pench National",
+                    "(c) सतपुड़ा / Satpura",
+                    "(d) संजय डुबरी / Sanjay Dubri"
+                ],
+                "correct": 2,
+                "solution": "मध्यप्रदेश के होशंगाबाद जिले के अंतर्गत आने वाला सतपुड़ा राष्ट्रीय उद्यान खासतौर से बाघ संरक्षण केन्द्र के रूप में विख्यात है, लेकिन काला हिरण भी यहाँ का विशेष आकर्षण है। 528.729 वर्ग किमी. क्षेत्र में फैले सतपुड़ा राष्ट्रीय उद्यान की स्थापना 1983 में की गई तथा वर्ष 1999-2000 में इस प्रोजेक्ट टाइगर में शामिल किया गया।"
+            }
+        ];
+        
+        // Data for Test 5 (Q 441-450)
+        // Note: Q450 is missing from the PDF. This test will have 9 questions.
+        const testData5 = [
+            {
+                "originalQNumber": 441,
+                "q": "441. हालो घाटी मध्यप्रदेश के किस राष्ट्रीय उद्यान का एक भाग है? / Halo Valley is a part of which national park in Madhya Pradesh?",
+                "options": [
+                    "(a) कान्हा-किसली / Kanha-Kisli",
+                    "(b) बाँधवगढ़ / Bandhav",
+                    "(c) पेंच / Pench",
+                    "(d) वन विहार / Van Vihar"
+                ],
+                "correct": 0,
+                "solution": "कान्हा-किसली राष्ट्रीय उद्यान 940 किमी. में फैला हुआ है। यह क्षेत्र घोड़े के पैरों के आकार का है यह क्षेत्र सतपुड़ा की पहाड़ियों से घिरा हुआ है। इसके अंतर्गत बंजर और हेलन की घाटियाँ आती हैं। जिन्हें पहले मध्य भारत का प्रिन्सेस क्षेत्र कहा जाता था। 1933 में यह अभयवन के तौर पर स्थापित किया गया तथा 1955 में राष्ट्रीय पार्क घोषित किया गया।"
+            },
+            {
+                "originalQNumber": 442,
+                "q": "442. निम्न में से किस नदी का वर्णन 'कादम्बरी' तथा मेघदूत में मिलता है- / The description of which of the following rivers is found in 'Kadambari' and Meghdoot-",
+                "options": [
+                    "(a) चम्बल / Chambal",
+                    "(b) सोन / Son",
+                    "(c) बेतवा / Betwa",
+                    "(d) ताप्ती / Tapti"
+                ],
+                "correct": 2,
+                "solution": "मध्यप्रदेश की बेतवा नदी का प्राचीन नाम वेत्रवती था, जिसका उल्लेख बाणभट्ट ने 'कादम्बरी' में तथा कालीदास ने मेघूदत में किया है।"
+            },
+            {
+                "originalQNumber": 443,
+                "q": "443. निम्न में से किस नदी का वाल्मीकि रामायण में सुभागधी कहा गया- / Which of the following river was called Subhagadhi in Valmiki Ramayana-",
+                "options": [
+                    "(a) नर्मदा / Narmada",
+                    "(b) क्षिप्रा / Kshipra",
+                    "(c) पार्वती / Parvati",
+                    "(d) सोन / Son"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश के अमरकंटक से निकलने वाली सोन नदी को वाल्मीकी रामायण के बालकाण्ड में सुभागधी कहा गया है। सोन को शोण, सुवर्ण या शोणभद्र भी कहा जाता है।"
+            },
+            {
+                "originalQNumber": 444,
+                "q": "444. मध्यप्रदेश में अलसी के मुख्य उत्पादक जिले है- / The main producing districts of linseed in Madhya Pradesh are-",
+                "options": [
+                    "(a) भिण्ड, मुरैना / Bhind, Morena",
+                    "(b) छतरपुर, होशंगाबाद / Chhatrapur, Hoshangabad",
+                    "(c) खण्डवा, खरगोन / Khandwa, Khargone",
+                    "(d) बालाघाट, रीवा / Balaghat, Rewa"
+                ],
+                "correct": 3,
+                "solution": "मध्यप्रदेश के बालाघाट व रीवा जिले अलसी के मुख्य उत्पादक जिले है, जबकि भिण्ड, मुरैना सरसों के, छतरपुर, होशंगाबाद तिल के तथा खण्डवा व खरगोन जिले कपास के मुख्य उत्पादक जिले हैं।"
+            },
+            {
+                "originalQNumber": 445,
+                "q": "445. मध्यप्रदेश में राज्य मत्स्य विकास निगम की स्थापना कब की गई? / When was State Fisheries Development Corporation established in Madhya Pradesh?",
+                "options": [
+                    "(a) 1974",
+                    "(b) 1979",
+                    "(c) 1989",
+                    "(d) 1999"
+                ],
+                "correct": 1,
+                "solution": "म.प्र. में मत्स्य पालन को बढ़ावा देने के लिए वर्ष 1979 में राज्य मत्स्य विकास निगम की स्थापना की गई थी, जिसे वर्ष 1999 में समाप्त कर म.प्र. महासंघ (मर्यादित) की स्थापना की गई।"
+            },
+            {
+                "originalQNumber": 446,
+                "q": "446. मध्यप्रदेश में राज्य पशुधन एवं कुक्कुट विकास निगम की स्थापना कब हुई ? / When was the State Livestock and Poultry Development Corporation established in Madhya Pradesh?",
+                "options": [
+                    "(a) 1972",
+                    "(b) 1982",
+                    "(c) 1988",
+                    "(d) 1997"
+                ],
+                "correct": 1,
+                "solution": "मध्यप्रदेश में पशुओं के विकास संरक्षण के उद्देश्य से 19 नवम्बर 1982 को मध्यप्रदेश राज्य पशुधन एवं कुक्कुट विकास निगम की स्थापना की गई है।"
+            },
+            {
+                "originalQNumber": 447,
+                "q": "447. अंकुर, अलंकार और गौरव किस फसल की महत्वपूर्ण किस्म है? / Ankur, Alankar and Gaurav are important varieties of which crop?",
+                "options": [
+                    "(a) सोयाबीन / Soybean",
+                    "(b) गेहूँ / Wheat",
+                    "(c) सूर्यमुखी / Sunflower",
+                    "(d) कुसुम / Safflower"
+                ],
+                "correct": 0,
+                "solution": "अंकुर, अलंकार और गौरव 'सोयाबीन' फसल की महत्वपूर्ण किस्मे हैं। सोयाबीन मध्यप्रदेश की एक प्रमुख फसल है, देश में सोयाबीन उत्पादन की दृष्टि से मध्यप्रदेश का प्रथम स्थान है। इसी कारण मध्यप्रदेश को सोयाबीन का प्रदेश भी कहते है। पंजाब -1, ब्रेग, अंकुर, गौरव, दुर्गा, जवाहर आदि सोयाबीन की प्रमुख किस्में है। मध्यप्रदेश में 'राष्ट्रीय सोयाबीन अनुसंधान केन्द्र' इंदौर में स्थित है।"
+            },
+            {
+                "originalQNumber": 448,
+                "q": "448. 'राजघाट बाँध' किन दो राज्यों की सम्मिलित परियोजना है? / 'Rajghat Dam' is a joint project of which two states?",
+                "options": [
+                    "(a) उत्तरप्रदेश और मध्यप्रदेश / Uttar Pradesh and Madhya Pradesh",
+                    "(b) मध्यप्रदेश और राजस्थान / Madhya Pradesh and Rajasthan",
+                    "(c) मध्यप्रदेश और गुजरात / Madhya Pradesh and Gujarat",
+                    "(d) मध्यप्रदेश और छत्तीसगढ़ / Madhya Pradesh and Chhattisgarh"
+                ],
+                "correct": 0,
+                "solution": "राजघाट परियोजना उत्तरप्रदेश तथा मध्यप्रदेश की संयुक्त योजना है, जो बेतना नदी पर निर्मित है। इसका प्रारम्भ सन 1972 में हुआ। इस प्रकार ललितपुर (यू.पी.) में एक बाँध बनाया गया। इस परियोजना को माताटीला तथा लक्ष्मीबाई परियोजना के नाम से भी जाना जाता है। (Note: The PDF answer key (b) is incorrect. The solution text clearly states 'उत्तरप्रदेश तथा मध्यप्रदेश', which is option (a). This test uses the solution text as the correct source.)"
+            },
+            {
+                "originalQNumber": 449,
+                "q": "449. 'नर्मदा मालवा गंभीर लिंक परियोजना' को मध्यप्रदेश सरकार द्वारा ....... को लागू किया गया था? / The \"Narmada Malwa Gambhir Link Project\" was implemented by the Government of Madhya Pradesh on",
+                "options": [
+                    "(a) 17 जून, 2014 / 17 June, 2014",
+                    "(b) 17 जून, 2015 / 17 June, 2015",
+                    "(c) 17 दिसम्बर, 2015 / 17 December, 2015",
+                    "(d) 17 मार्च, 2015 / 17 March, 2015"
+                ],
+                "correct": 0,
+                "solution": "मध्यप्रदेश सरकार द्वारा नदी जोड़ो अभियान को बढ़ावा देने तथा नर्मदा-क्षिप्रा लिंक परियोजना की सफलता के बाद एक नयी परियोजना- 'नर्मदा मालवा गंभीर लिंक परियोजना' की शुरुआत 17 जून 2014 को मुख्यमंत्री शिवराजसिंह चौहान की अध्यक्षता में हुई।"
+            }
+        ];
+
+
+        // State Variables
+        let currentQuestions = [];
+        let currentTestName = "";
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let seconds = 0;
+
+        // DOM Elements
+        const mainHeader = document.getElementById('main-header');
+        const selectionContainer = document.getElementById('selection-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const qText = document.getElementById('question-text');
+        const qNumber = document.getElementById('question-number');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const timerDisplay = document.getElementById('timer');
+        
+        // Result Elements
+        const resultHeader = document.getElementById('result-header');
+        const scoreDisplay = document.getElementById('score');
+        const correctCountDisplay = document.getElementById('correct-count');
+        const incorrectCountDisplay = document.getElementById('incorrect-count');
+        const unansweredCountDisplay = document.getElementById('unanswered-count');
+        const questionGrid = document.getElementById('question-grid');
+        const backToSelectionBtn = document.getElementById('back-to-selection-btn');
+        
+        // Modal Elements
+        const modal = document.getElementById('solution-modal');
+        const closeModalBtn = document.querySelector('.close-btn');
+        const solutionQNumber = document.getElementById('solution-q-number');
+        const solutionQText = document.getElementById('solution-q-text');
+        const solutionYourAns = document.getElementById('solution-your-ans');
+        const solutionCorrectAns = document.getElementById('solution-correct-ans');
+        const solutionExplanation = document.getElementById('solution-explanation');
+
+        // Functions
+        function startTimer() {
+            seconds = 0;
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const secs = String(seconds % 60).padStart(2, '0');
+                timerDisplay.textContent = `Time: ${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function showQuestion(index) {
+            const q = currentQuestions[index];
+            qText.innerHTML = q.q.replace(/\n/g, '<br>'); // Format question text
+            qNumber.textContent = `Question ${index + 1} of ${currentQuestions.length}`;
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, i) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.innerHTML = option;
+                optionElement.addEventListener('click', () => selectOption(index, i));
+
+                if (userAnswers[index] === i) {
+                    optionElement.classList.add('selected');
+                }
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // Update button states
+            prevBtn.disabled = index === 0;
+            nextBtn.style.display = (index === currentQuestions.length - 1) ? 'none' : 'block';
+            submitBtn.style.display = (index === currentQuestions.length - 1) ? 'block' : 'none';
+        }
+
+        function selectOption(qIndex, oIndex) {
+            userAnswers[qIndex] = oIndex;
+            showQuestion(qIndex); // Re-render to show selection
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            quizContainer.classList.remove('active');
+            resultContainer.classList.add('active');
+            calculateResults();
+        }
+
+        function calculateResults() {
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+
+            for (let i = 0; i < currentQuestions.length; i++) {
+                if (userAnswers[i] === null) {
+                    unanswered++;
+                } else if (userAnswers[i] === currentQuestions[i].correct) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+
+            const score = (correct / currentQuestions.length) * 100;
+            resultHeader.textContent = `${currentTestName} Results`;
+            scoreDisplay.textContent = `${score.toFixed(0)}%`;
+            correctCountDisplay.textContent = correct;
+            incorrectCountDisplay.textContent = incorrect;
+            unansweredCountDisplay.textContent = unanswered;
+
+            populateQuestionGrid();
+        }
+
+        function populateQuestionGrid() {
+            questionGrid.innerHTML = '';
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const q = currentQuestions[i];
+                const item = document.createElement('div');
+                item.classList.add('grid-item');
+                item.textContent = q.originalQNumber;
+                
+                if (userAnswers[i] === null) {
+                    item.classList.add('unanswered');
+                } else if (userAnswers[i] === q.correct) {
+                    item.classList.add('correct');
+                } else {
+                    item.classList.add('incorrect');
+                }
+
+                item.addEventListener('click', () => showSolution(i));
+                questionGrid.appendChild(item);
+            }
+        }
+
+        function showSolution(index) {
+            const q = currentQuestions[index];
+            const userAnsIndex = userAnswers[index];
+            
+            solutionQNumber.textContent = `Question ${q.originalQNumber}`;
+            solutionQText.innerHTML = q.q.replace(/\n/g, '<br>');
+
+            // Reset classes
+            solutionYourAns.className = 'answer-box';
+
+            if (userAnsIndex === null) {
+                solutionYourAns.textContent = 'You did not answer this question.';
+                solutionYourAns.classList.add('unanswered-ans');
+            } else {
+                solutionYourAns.innerHTML = q.options[userAnsIndex];
+                if (userAnsIndex === q.correct) {
+                    solutionYourAns.classList.add('your-correct');
+                } else {
+                    solutionYourAns.classList.add('your-incorrect');
+                }
+            }
+            
+            solutionCorrectAns.innerHTML = q.options[q.correct];
+            solutionExplanation.innerHTML = q.solution;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        function startQuiz(testData, testName) {
+            currentQuestions = testData;
+            currentTestName = testName;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            seconds = 0;
+            
+            mainHeader.textContent = testName;
+            selectionContainer.classList.remove('active');
+            quizContainer.classList.add('active');
+            resultContainer.classList.remove('active');
+            
+            showQuestion(currentQuestionIndex);
+            startTimer();
+        }
+        
+        function backToSelection() {
+            mainHeader.textContent = "MPGK Mock Tests (Q 401-450)";
+            resultContainer.classList.remove('active');
+            selectionContainer.classList.add('active');
+        }
+
+        // Event Listeners
+        document.getElementById('start-test-1').addEventListener('click', () => startQuiz(testData1, "Mock Test 1 (Q 401-410)"));
+        document.getElementById('start-test-2').addEventListener('click', () => startQuiz(testData2, "Mock Test 2 (Q 411-420)"));
+        document.getElementById('start-test-3').addEventListener('click', () => startQuiz(testData3, "Mock Test 3 (Q 421-430)"));
+        document.getElementById('start-test-4').addEventListener('click', () => startQuiz(testData4, "Mock Test 4 (Q 431-440)"));
+        document.getElementById('start-test-5').addEventListener('click', () => startQuiz(testData5, "Mock Test 5 (Q 441-450)"));
+
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', submitTest);
+        backToSelectionBtn.addEventListener('click', backToSelection);
+        
+        // Modal listeners
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPGK Mock Test (Q 101-150)</title>
+    
+    <!-- EMBEDDED CSS for 100% OFFLINE USE -->
+    <style>
+        /* Basic Reset & Font */
+        :root {
+            --color-bg: #f3f4f6;
+            --color-card: #ffffff;
+            --color-text-primary: #1f2937;
+            --color-text-secondary: #4b5563;
+            --color-text-light: #ffffff;
+            --color-border: #e5e7eb;
+            --color-blue-600: #2563eb;
+            --color-blue-700: #1d4ed8;
+            --color-blue-100: #dbeafe;
+            --color-blue-50: #eff6ff;
+            --color-indigo-700: #4338ca;
+            --color-green-600: #16a34a;
+            --color-green-700: #15803d;
+            --color-green-100: #dcfce7;
+            --color-green-300: #86efac;
+            --color-green-800: #166534;
+            --color-red-100: #fee2e2;
+            --color-red-300: #fca5a5;
+            --color-red-800: #991b1b;
+            --color-gray-50: #f9fafb;
+            --color-gray-100: #f3f4f6;
+            --color-gray-300: #d1d5db;
+            --color-gray-400: #9ca3af;
+            --color-gray-600: #4b5563;
+            --color-gray-800: #1f2937;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --color-modal-bg: rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background-color: var(--color-bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        /* Utility Class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* App Container */
+        #app-container {
+            width: 100%;
+            max-width: 42rem; /* 672px */
+            background-color: var(--color-card);
+            border-radius: 0.75rem; /* 12px */
+            box-shadow: 0 20px 25px -5px var(--color-shadow), 0 10px 10px -5px var(--color-shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Common Header */
+        header {
+            padding: 1.5rem;
+            color: var(--color-text-light);
+            background-image: linear-gradient(to right, var(--color-blue-600), var(--color-indigo-700));
+            text-align: center;
+        }
+        header h1 {
+            font-size: 1.875rem; /* 30px */
+            line-height: 2.25rem; /* 36px */
+            font-weight: 700;
+        }
+        header p {
+            margin-top: 0.25rem;
+            color: var(--color-blue-100);
+        }
+
+        /* View 1: Home Screen */
+        #home-view .grid-container {
+            padding: 2rem;
+            display: grid;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            #home-view .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            #home-view .grid-container .col-span-2 {
+                grid-column: span 2 / span 2;
+            }
+        }
+        
+        .mock-start-btn {
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            background-color: var(--color-gray-50);
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem; /* 8px */
+            box-shadow: 0 1px 2px 0 var(--color-shadow);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .mock-start-btn:hover {
+            background-color: var(--color-gray-100);
+        }
+        .mock-start-btn span {
+            display: block;
+        }
+        .mock-start-btn .btn-title {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 600;
+            color: var(--color-blue-700);
+        }
+        .mock-start-btn .btn-subtitle {
+            font-size: 0.875rem; /* 14px */
+            color: var(--color-gray-600);
+        }
+
+        /* View 2: Quiz View */
+        #quiz-view header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+        #quiz-header {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 700;
+            text-align: left;
+        }
+        #question-progress {
+            font-size: 0.875rem; /* 14px */
+            font-weight: 600;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        #question-container {
+            padding: 1.5rem 2rem;
+            min-height: 350px;
+        }
+        .question-title-hi {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.25rem;
+        }
+        .question-title-en {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Radio Options */
+        .option-container {
+            margin-top: 0.5rem;
+        }
+        input[type="radio"] {
+            display: none;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--color-gray-300);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background-color: var(--color-blue-50);
+        }
+        input[type="radio"]:checked + .option-label {
+            background-color: var(--color-blue-100);
+            border-color: var(--color-blue-600);
+        }
+        
+        .outer-ring {
+            width: 1.5rem; /* 24px */
+            height: 1.5rem; /* 24px */
+            border: 2px solid var(--color-gray-400);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        input[type="radio"]:checked + .option-label .outer-ring {
+            border-color: var(--color-blue-600);
+        }
+        
+        .inner-dot {
+            width: 0.75rem; /* 12px */
+            height: 0.75rem; /* 12px */
+            background-color: var(--color-blue-600);
+            border-radius: 9999px;
+            display: none;
+        }
+        input[type="radio"]:checked + .option-label .inner-dot {
+            display: block;
+        }
+        
+        /* Nav Footer */
+        .nav-footer {
+            padding: 1.5rem;
+            background-color: var(--color-gray-50);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-btn, .submit-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        #prev-btn {
+            background-color: var(--color-gray-300);
+            color: var(--color-gray-800);
+        }
+        #prev-btn:hover {
+            background-color: #bdbfbe; /* Darker gray */
+        }
+        #prev-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        #next-btn {
+            background-color: var(--color-blue-600);
+            color: var(--color-text-light);
+        }
+        #next-btn:hover {
+            background-color: var(--color-blue-700);
+        }
+        #submit-btn {
+            background-color: var(--color-green-600);
+            color: var(--color-text-light);
+        }
+        #submit-btn:hover {
+            background-color: var(--color-green-700);
+        }
+
+        /* View 3: Results View */
+        #results-view {
+            text-align: center;
+        }
+        #results-view .results-content {
+            padding: 2rem;
+        }
+        #score-text {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+        }
+        #results-view .results-content p {
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        #question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            max-width: 28rem; /* 448px */
+            margin: 0 auto 2rem auto;
+        }
+        .q-nav-btn {
+            padding: 0.5rem;
+            border-radius: 0.375rem; /* 6px */
+            font-family: monospace;
+            font-size: 0.875rem; /* 14px */
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px 0 var(--color-shadow);
+            border: none;
+        }
+        .q-nav-btn.correct {
+            background-color: var(--color-green-100);
+            color: var(--color-green-800);
+        }
+        .q-nav-btn.correct:hover {
+            background-color: #bbf7d0; /* Lighter green-200 */
+        }
+        .q-nav-btn.incorrect {
+            background-color: var(--color-red-100);
+            color: var(--color-red-800);
+        }
+        .q-nav-btn.incorrect:hover {
+            background-color: #fecaca; /* Lighter red-200 */
+        }
+        
+        #back-to-home-btn {
+            width: 100%;
+            max-width: 20rem; /* 320px */
+            margin: 0 auto;
+            background-color: var(--color-blue-600);
+            color: var(--color-text-light);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.125rem; /* 18px */
+            box-shadow: 0 4px 6px -1px var(--color-shadow);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        #back-to-home-btn:hover {
+            background-color: var(--color-blue-700);
+        }
+
+        /* View 4: Solution Modal */
+        #solution-modal {
+            position: fixed;
+            inset: 0;
+            background-color: var(--color-modal-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #solution-modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: var(--color-card);
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px var(--color-shadow), 0 10px 10px -5px var(--color-shadow);
+            max-width: 42rem; /* 672px */
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+        #close-modal {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            border: none;
+            background: none;
+            line-height: 1;
+        }
+        #close-modal:hover {
+            color: var(--color-text-primary);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        #modal-question {
+            margin-bottom: 1rem;
+        }
+        #modal-question-hi {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--color-text-primary);
+            margin-bottom: 0.25rem;
+        }
+        #modal-question-en {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+        }
+        
+        .modal-answers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .modal-answer-box {
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid;
+        }
+        .modal-answer-box.correct {
+            background-color: var(--color-green-100);
+            border-color: var(--color-green-300);
+            color: var(--color-green-800);
+        }
+        .modal-answer-box.incorrect {
+            background-color: var(--color-red-100);
+            border-color: var(--color-red-300);
+            color: var(--color-red-800);
+        }
+        .modal-answer-box.unanswered {
+            background-color: var(--color-gray-100);
+            border-color: var(--color-gray-300);
+            color: var(--color-gray-800);
+        }
+        #modal-correct-answer {
+            font-weight: 600;
+        }
+        
+        .modal-explanation-container {
+            margin-top: 1.5rem;
+        }
+        .modal-explanation-container h4 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-indigo-700);
+        }
+        #modal-explanation {
+            background-color: var(--color-gray-50);
+            border-left: 4px solid var(--color-indigo-700);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app-container">
+        
+        <!-- ====================================================== -->
+        <!-- View 1: Home Screen (Test Selection)                     -->
+        <!-- ====================================================== -->
+        <div id="home-view">
+            <header>
+                <h1>MPGK Mock Test Series</h1>
+                <p>Please select a mock test to begin (10 Questions each).</p>
+            </header>
+            <div class="grid-container">
+                <button data-mock-id="1" class="mock-start-btn">
+                    <span class="btn-title">Mock Test 1</span>
+                    <span class="btn-subtitle">Questions 101-110</span>
+                </button>
+                <button data-mock-id="2" class="mock-start-btn">
+                    <span class="btn-title">Mock Test 2</span>
+                    <span class="btn-subtitle">Questions 111-120</span>
+                </button>
+                <button data-mock-id="3" class="mock-start-btn">
+                    <span class="btn-title">Mock Test 3</span>
+                    <span class="btn-subtitle">Questions 121-130</span>
+                </button>
+                <button data-mock-id="4" class="mock-start-btn">
+                    <span class="btn-title">Mock Test 4</span>
+                    <span class="btn-subtitle">Questions 131-140</span>
+                </button>
+                <button data-mock-id="5" class="mock-start-btn col-span-2">
+                    <span class="btn-title">Mock Test 5</span>
+                    <span class="btn-subtitle">Questions 141-150</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- View 2: Quiz View (One question at a time)             -->
+        <!-- ====================================================== -->
+        <div id="quiz-view" class="hidden">
+            <header>
+                <h1 id="quiz-header">Mock Test 1 (101-110)</h1>
+                <div id="question-progress">Question 1 of 10</div>
+            </header>
+            
+            <!-- Question Content -->
+            <div id="question-container">
+                <!-- Question content will be dynamically injected here -->
+            </div>
+            
+            <!-- Navigation Footer -->
+            <div class="nav-footer">
+                <button id="prev-btn" class="nav-btn">
+                    Previous
+                </button>
+                <button id="next-btn" class="nav-btn">
+                    Next & Save
+                </button>
+                <button id="submit-btn" class="submit-btn hidden">
+                    Submit Test
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- View 3: Results View                                     -->
+        <!-- ====================================================== -->
+        <div id="results-view" class="hidden">
+            <header>
+                <h1 id="results-header">Results for Mock Test 1</h1>
+            </header>
+            
+            <div class="results-content">
+                <h2 id="score-text">Your Score: 0 / 10</h2>
+                <p>Click on a question number to review the solution.</p>
+                
+                <div id="question-nav">
+                    <!-- Question navigation buttons will be injected here -->
+                </div>
+
+                <button id="back-to-home-btn">
+                    Back to Home
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- View 4: Solution Modal (Pop-up)                          -->
+    <!-- ====================================================== -->
+    <div id="solution-modal" class="hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Solution Review</h3>
+                <button id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-question">
+                    <p id="modal-question-hi"></p>
+                    <p id="modal-question-en"></p>
+                </div>
+                
+                <div class="modal-answers">
+                    <p id="modal-user-answer" class="modal-answer-box"></p>
+                    <p id="modal-correct-answer" class="modal-answer-box"></p>
+                </div>
+                
+                <div class="modal-explanation-container">
+                    <h4>Explanation:</h4>
+                    <div id="modal-explanation">
+                        <!-- Explanation will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- DATA STORE ---
+        // Store all question data (101-150)
+        const allQuestionsData = [
+            {
+                id: 101,
+                q_hi: "निमाड़ क्षेत्र में गाया जाने वाला मसाण्या लोकगीत किस अवसर पर गाया जाता है?",
+                q_en: "On which occasion is Masanya folk song sung in Nimar region?",
+                options: [
+                    "(a) विवाह / Marriage",
+                    "(b) जन्म / Birth",
+                    "(c) मृत्यु / Death",
+                    "(d) युद्ध / War"
+                ],
+                correct: "(c)",
+                explanation: "निमाड़ क्षेत्र में मसाण्या लोकगीत मृत्यु के अवसर पर गाया जाता हैं।"
+            },
+            {
+                id: 102,
+                q_hi: "अश्वत्थामा मंदिर स्थित है-",
+                q_en: "Ashwatthama temple is situated-",
+                options: [
+                    "(a) चन्देरी में / At Chanderi",
+                    "(b) ओरछा में / At Orchha",
+                    "(c) असीरगढ़ में / At Asirgarh",
+                    "(d) ऐरण में / In Airan"
+                ],
+                correct: "(c)",
+                explanation: "मध्यप्रदेश के बुरहानपुर में स्थित असीरगढ़ किले की शिवमंदिर में प्रतिदिन सबसे पहले अश्वत्थामा पूजा करने आते हैं। शिवलिंग पर प्रतिदिन सुबह ताजा फूल एवं गुलाल चढ़ा मिलता है। यहाँ अपने आप में एक रहस्य है। गुरु द्रोणाचार्य के पुत्र थे। अश्वत्थामा महाभारतकाल में जन्मे थे।"
+            },
+            {
+                id: 103,
+                q_hi: "मध्यप्रदेश में धारवाड़ क्रम की चट्टानें कहाँ पर पाई जाती है?",
+                q_en: "Where are the rocks of Dharwad series found in Madhya Pradesh?",
+                options: [
+                    "(a) जबलपुर में / in Jabalpur",
+                    "(b) खण्डवा में / in Khandwa",
+                    "(c) देवास में / in Dewas",
+                    "(d) रीवा में / in Rewa"
+                ],
+                correct: "(a)",
+                explanation: "– निर्माण धारवाड़ क्रम की चट्टानों का निर्माण आर्कियन क्रम की चट्टानों के अनाच्छादन और अपरदन के फलस्वरूप हुआ है। मध्यप्रदेश के जबलपुर, बालाघाट, छिंदवाड़ा आदि जिलों में चट्टानों का विस्तार है।"
+            },
+            {
+                id: 104,
+                q_hi: "मध्यप्रदेश की यह गुफाएँ 'बौद्ध चित्र के प्राण' कही जाती है?",
+                q_en: "These caves of Madhya Pradesh are called 'the soul of Buddhist paintings'?",
+                options: [
+                    "(a) भीमबेटका की गुफाएँ / Bhimbetka caves",
+                    "(b) बाघ की गुफाएँ / Tiger Caves",
+                    "(c) भर्तृहरि की गुफाएँ / Bhartrihari caves",
+                    "(d) उदयगिरि की गुफाएँ / Udaygiri caves"
+                ],
+                correct: "(b)",
+                explanation: "मध्यप्रदेश के धार स्थित बाघ की गुफाएँ बौद्ध विहारों के रूप में विकसित की गई हैं। इन्हें 'बौद्ध चित्र के प्राण' भी कहा जाता है। रंगीन चित्रकारी के कारण उन्हें 'रंगमहल' भी कहते हैं?"
+            },
+            {
+                id: 105,
+                q_hi: "राज्य में कुडप्पा क्रम की चट्टानें कहाँ पर पाई जाती हैं?",
+                q_en: "Where the Cuddapah series of rocks are found in the state?",
+                options: [
+                    "(a) बिजावर / Bijawar",
+                    "(b) पन्ना / Panna",
+                    "(c) ग्वालियर / Gwalior",
+                    "(d) उपरोक्त सभी / All of the above"
+                ],
+                correct: "(d)",
+                explanation: "मध्यप्रदेश में कडप्पा समूह की चट्टाने बिजावर पन्ना एवं ग्वालियर में पाई जाती है कडप्पा समूह की चट्टाने अत्यधिक टूटी एवं कायांतरित रूप में देखने को मिलती है प्रदेश में बिजावर की कडप्पा सेल में हीरा मिलता है।"
+            },
+            {
+                id: 106,
+                q_hi: "मध्यप्रदेश में किस जिले के संतरे को 'सतपुड़ा ऑरेंज' के नाम से जाना जाएगा?",
+                q_en: "Orange of which district in Madhya Pradesh will be known as 'Satpura Orange'?",
+                options: [
+                    "(a) शाजापुर / Shajapur",
+                    "(b) छिंदवाड़ा / Chhindwara",
+                    "(c) सीहोर / Sehore",
+                    "(d) रतलाम / Ratlam"
+                ],
+                correct: "(b)",
+                explanation: "अब 'एक जिला-एक उत्पाद' योजना में छिंदवाड़ा जिले के संतरे को 'सतपुड़ा ऑरेंज' के नाम से अपनी अलग पहचान मिली है। 'सतपुड़ा ऑरेंज' नाम से ब्रांडिंग, पैकेजिंग की योजना में लोगों और क्यूआर कोड तैयार करवाया जा रहा है।"
+            },
+            {
+                id: 107,
+                q_hi: "विंध्यन शैल समूह की प्रधानता वाला क्षेत्र निम्न में से कौन-सा है?",
+                q_en: "Which of the following is the region dominated by the Vindhyan rock group?",
+                options: [
+                    "(a) सतपुड़ा / Satpura",
+                    "(b) मालवा का पठार / Malwa's Plateau",
+                    "(c) बघेलखण्ड / Baghelkhand",
+                    "(d) मध्य भारत का पठार / Plateau of Central India"
+                ],
+                correct: "(d)",
+                explanation: "मध्य भारत का पठार मध्यप्रदेश के कुल भौगोलिक क्षेत्रफल का 10.7% प्रतिशत है। तथा इस पठार में निम्न जिले श्योपुर, मुरैना, भिण्ड, ग्वालियर, शिवपुरी आदि जिले आते हैं। इस पठार में शुष्क पर्णपाती वन पाये जाते हैं। जैसे- बबूल, पलाश, खैर आदि। इस पठार को सरसो की हांडी भी कहा जाता है।"
+            },
+            {
+                id: 108,
+                q_hi: "पशुपालन की राष्ट्रीय योजनाओं के क्रियान्वयन में मध्यप्रदेश किस स्थान पर रहा है?",
+                q_en: "At what place has Madhya Pradesh been in the implementation of national schemes of animal husbandry?",
+                options: [
+                    "(a) 1st",
+                    "(b) 2nd",
+                    "(c) 3rd",
+                    "(d) 4th"
+                ],
+                correct: "(a)",
+                explanation: "30 दिसम्बर 2022, भोपाल पशुपालन की राष्ट्रीय योजनाओं में अग्रणी है मध्यप्रदेश पशुपालन के क्षेत्र में मध्यप्रदेश अनेक राष्ट्रीय योजनाओं के क्रियान्वयन में देश में प्रथम स्थान पर है।"
+            },
+            {
+                id: 109,
+                q_hi: "पन्ना की प्रसिद्ध हीरा खदानें किस सीरीज के अंतर्गत आती हैं?",
+                q_en: "The famous diamond mines of Panna come under which series?",
+                options: [
+                    "(a) बिजावर सीरीज / Bijawar Series",
+                    "(b) ग्वालियर सीरीज / Gwalior Series",
+                    "(c) सीसर सीरीज / Caesar Series",
+                    "(d) संकोली सीरीज / Sankoli Series"
+                ],
+                correct: "(a)",
+                explanation: "पन्ना की प्रसिद्ध हीरा खदानें बिजावर सीरीज के अंतर्गत आती है।"
+            },
+            {
+                id: 110,
+                q_hi: "नंद वंश की मुद्राएँ कहाँ प्राप्त हुए हैं?",
+                q_en: "Where were the coins of Nanda dynasty found?",
+                options: [
+                    "(a) बड़वानी में / in Barwani",
+                    "(b) त्रिपुरी में / in Tripuri",
+                    "(c) ऐरण में / in Airan",
+                    "(d) अवन्ति में / in Avanti"
+                ],
+                correct: "(a)",
+                explanation: "नंद वंश की मुद्राएँ बड़वानी जिले से प्राप्त हुई थी।"
+            },
+            {
+                id: 111,
+                q_hi: "मध्यप्रदेश के सचिवालय का नाम क्या है?",
+                q_en: "What is the name of the secretariat of Madhya Pradesh?",
+                options: [
+                    "(a) भारत / Bharat Bhawan",
+                    "(b) साँची भवन / Sanchi Bhawan",
+                    "(c) वल्लभ भवन / Vallabh Bhawan",
+                    "(d) इंदिरा गांधी भवन / Indria Gandhi Bhavan"
+                ],
+                correct: "(c)",
+                explanation: "मध्यप्रदेश प्रदेश के सचिवालय का नाम वल्लभ भवन है।"
+            },
+            {
+                id: 112,
+                q_hi: "उदयगिरि की किस गुफा में 'वराह अवतार' का चित्रण किया गया है-",
+                q_en: "In which cave of Udayagiri 'Varah Avtar' has been depicted-",
+                options: [
+                    "(a) गुफा नम्बर - 5/ Cave Number - 5",
+                    "(b) गुफा नम्बर 1/ Cave Number - 1",
+                    "(c) गुफा नम्बर- 20/Cave Number - 20",
+                    "(d) गुफा नम्बर 3/ Cave Number - 3"
+                ],
+                correct: "(a)",
+                explanation: "विदिशा जिले में स्थित उदयगिरि की 20 गुफाएँ हैं जिनमें गुफा नम्बर-4 में शिवलिंग प्रतिमा तथा गुफा नम्बर - 5 में भगवान विष्णु के 'वराह अवतार' झाँकी का चित्रण किया गया है।"
+            },
+            {
+                id: 113,
+                q_hi: "मध्यप्रदेश के किस जिले में देश का पहला 'क्षेत्रीय राष्ट्रीय रोग नियंत्रण केन्द्र' बनाया जाएगा?",
+                q_en: "In which district of Madhya Pradesh, the country's first 'Regional National Disease Control Center' will be set up?",
+                options: [
+                    "(a) इंदौर / Indore",
+                    "(c) भोपाल / Bhopal",
+                    "(b) जबलपुर / Jabalpur",
+                    "(d) ग्वालियर / Gwalior"
+                ],
+                correct: "(c)",
+                explanation: "भोपाल में देश के पहले क्षेत्रीय राष्ट्रीय रोग नियंत्रण केंद्र (क्षेत्रीय एनसीडीसी) की स्थापना की जायेगी।"
+            },
+            {
+                id: 114,
+                q_hi: "मध्यप्रदेश की पहली आलू बीज उत्पादन की 'एरोपॉनिक तकनीक' पर आधारित लैब किस जिले में स्थापित होगी ?",
+                q_en: "Madhya Pradesh's first 'aeroponic technique' based lab for potato seed production will be established in which district?",
+                options: [
+                    "(a) इंदौर / Indore",
+                    "(b) ग्वालियर / Gwalior",
+                    "(c) रतलाम / Ratlam",
+                    "(d) बैतूल / Betul"
+                ],
+                correct: "(b)",
+                explanation: "मध्यप्रदेश के ग्वालियर में आलू के बीज उत्पादन की पहली लैब स्थापित होगी, विषाणु रोग रहित आलू बीज उत्पादन के लिए एरोपॉनिक विधि का मध्यप्रदेश सरकार के साथ दिल्ली में अनुबंध हुआ है।"
+            },
+            {
+                id: 115,
+                q_hi: "कोल जनजाति मध्यप्रदेश के किस जिला समूह में निवास करती है?",
+                q_en: "Kol tribe resides in which district group of Madhya Pradesh?",
+                options: [
+                    "(a) रीवा, सीधी, सतना / Rewa, Sidhi, Satna",
+                    "(b) मंडला, बालाघाट, बैतूल / Mandla, Balaghat, Betul",
+                    "(c) झाबुआ, धार, खरगौन / Jhabua, Dhar, Khargone",
+                    "(d) इनमें से से किसी में नहीं / None of these"
+                ],
+                correct: "(a)",
+                explanation: "कोल जनजाति की उत्पत्ति रीवा के पुराल गाँव से हुई है। कोल जनजाति मुख्य रूप से रीवा, सीधी, सिंगरौली, सतना जिले के आस-पास निवास करती है।"
+            },
+            {
+                id: 116,
+                q_hi: "राज्य के बालाघाट जिले में पाई जाने वाली धारवाड़ शैल समूह को किस सीरीज के नाम से जाना जाता है?",
+                q_en: "The Dharwad group of rocks found in Balaghat district of the state is known by which series name?",
+                options: [
+                    "(a) सौंसर / Saussure",
+                    "(c) चिल्पी / Chipli",
+                    "(b) संकोली / Sankoli",
+                    "(d) भाण्डेर / Bhander"
+                ],
+                correct: "(c)",
+                explanation: "चिल्पी सीरीज बालाघाट और उसके निकटवर्ती क्षेत्रों में पाए जाने वाली धारवाड़ चट्टानों को चिल्पी सीरीज कहा जाता है।"
+            },
+            {
+                id: 117,
+                q_hi: "निम्नलिखित में से किस शहर ने रूफटॉप सोलर टॉप नेट मीटर में प्रथम स्थान प्राप्त किया है?",
+                q_en: "Which of the following city has secured the first position in Rooftop Solar Top Net Meter?",
+                options: [
+                    "(a) भोपाल / Bhopal",
+                    "(c) इंदौर / Indore",
+                    "(b) जबलपुर / Jabalpur",
+                    "(d) ग्वालियर / Gwalior"
+                ],
+                correct: "(c)",
+                explanation: "रूफटॉप सोलर नेट मीटर के मामले में इंदौर प्रदेश में अव्वल है। शहर के मध्य क्षेत्र के अलावा सुपर कॉरिडोर, बायपास, रिंग रोड के घरों, परिसरों को मिलाकर अनेक स्थानों पर पैनल्स से बिजली तैयार की जा रही है।"
+            },
+            {
+                id: 118,
+                q_hi: "मध्यप्रदेश के ई-विवेचना ऐप का संबंध निम्न में से किससे है जिसे प्लैटिनम अवार्ड मिला है?",
+                q_en: "Which of the following is related to Madhya Pradesh's e-Vivechna App which has received the Platinum Award?",
+                options: [
+                    "(a) स्वच्छ सर्वेक्षण / Swachh Survekshan",
+                    "(b) मध्यप्रदेश पुलिस / Madhya Pradesh Police",
+                    "(c) मध्यप्रदेश पर्यटन / Madhya Pradesh Tourism",
+                    "(d) महिला सुरक्षा / Women's Safety"
+                ],
+                correct: "(b)",
+                explanation: "मध्यप्रदेश पुलिस ने सायबर क्राइम की जाँच में उल्लेखनीय काम करके राष्ट्रीय स्तर के दो पुरस्कार जीतने के बाद اب एक और बड़ी कामयाबी हासिल की है। मध्यप्रदेश पुलिस की ई विवेचना ऐप को राष्ट्रीय स्तर पर (MP Police E Vivechan App) सम्मानित किया गया है। नेशनल डिजिटल इंडिया अवॉर्ड कैटेगिरी में प्रथम पुरस्कार पाकर एमपी पुलिस में उत्साह की लहर है।"
+            },
+            {
+                id: 119,
+                q_hi: "भरहुत के स्तूप की खोज किसने की थी?",
+                q_en: "Who discovered the Stupa of Bharhut?",
+                options: [
+                    "(a) कनिंघम ने / Cunningham",
+                    "(b) स्मिथ ने / Smith",
+                    "(c) मार्शल ने / Marshall",
+                    "(d) दयाराम साहनी ने / Dayaram Sahni"
+                ],
+                correct: "(a)",
+                explanation: "यहाँ एक बौद्ध स्तूप के अवशेष प्राप्त हुए हैं जिसका निर्माण सम्राट अशोक के काल में हुआ था। अलेक्जेंडर कनिंघम ने सर्वप्रथम 1873 ई. में इस स्थल का पता लगाया था। यहाँ प्राप्त पुरातात्विक महत्व की कुछ वस्तुओं को कोलकाता के भारतीय संग्रहालय में तथा कुछ अन्य को प्रयागराज के संग्रहालय में रखा गया है।"
+            },
+            {
+                id: 120,
+                q_hi: "राज्य का पहला विद्युत गृह कौन-सा था?",
+                q_en: "Which was the first power house of the state?",
+                options: [
+                    "(a) विंध्याचल / Vindhayachal",
+                    "(b) चांदनी / Chandni",
+                    "(c) अमरकंटक / Amarkantak",
+                    "(d) सतपुड़ा / Satpura"
+                ],
+                correct: "(b)",
+                explanation: "मध्यप्रदेश का पहला ताप विद्युत गृह चाँदनी विद्युत गृह है। इसकी स्थापना 1953 में बुरहानपुर स्थित नेपानगर कागज कारखाने को विद्युत आपूर्ति के लिए की गई थी। कोयला आपूर्ति तवा क्षेत्र तथा जलापूर्ति तवा नदी द्वारा की जाती है। इसकी प्रारंभिक विद्युत उत्पादन क्षमता 17 मेगावाट थी। वर्तमान में इसकी विद्युत बढ़ गई है।"
+            },
+            {
+                id: 121,
+                q_hi: "मध्यप्रदेश में उच्च गुणवत्ता का संगमरमर किन चट्टानों में पाया जाता है?",
+                q_en: "High quality marble is found in Madhya Pradesh in which rocks?",
+                options: [
+                    "(a) सकोली क्रम में / At Sakoli series",
+                    "(b) चिल्पी क्रम में / At Chilpi series",
+                    "(c) सौसर क्रम में / At Saussure series",
+                    "(d) बिजावर क्रम में / At Bijawar series"
+                ],
+                correct: "(a)",
+                explanation: "सकोली श्रेणी इस श्रेणी का विस्तार मध्यप्रदेश के जबलपुर जिले के आसपास के क्षेत्र में है। इसमें अभ्रक, डोलोमाईट, शिष्ट, तथा संगमरमर प्रचुर मात्रा में पाई जाती है।"
+            },
+            {
+                id: 122,
+                q_hi: "निम्नलिखित में से 'मुख्यमंत्री कन्या विवाह योजना' कहाँ से पुनः प्रारंभ की गई है?",
+                q_en: "'Mukhya Mantri Kanya Vivah Yojna' has been restarted from where of the following?",
+                options: [
+                    "(a) नसरूल्लागंज / Nasrullaganj",
+                    "(b) गैरतगंज / Garatganj",
+                    "(c) स्लीमनाबाद / Sleemanabad",
+                    "(d) बुधनी / Budhni"
+                ],
+                correct: "(a)",
+                explanation: "सीहोर जिले के नसरूल्लागंज में आयोजित होने वाले एक सामूहिक विवाह समारोह में इस योजना की शुरुआत की गई।"
+            },
+            {
+                id: 123,
+                q_hi: "प्राचीन भारत में सतीप्रथा के प्रचलन के प्रथम पुरातात्विक साक्ष्य कहाँ से प्राप्त हुए थे?",
+                q_en: "From where was the first archaerological evidence of the practice of sati prevalent in ancient India was found?",
+                options: [
+                    "(a) साँची (रायसेन) / Sanchi (Raisen)",
+                    "(b) बेसनगर (विदिशा) / Besnagar (Vidisha)",
+                    "(c) ऐरण (सागर) / Eran (Sagar)",
+                    "(d) तिगवाँ (जबलपुर) / Tigwan (Jabalpur)"
+                ],
+                correct: "(c)",
+                explanation: "मध्यप्रदेश के भानुगुप्त के ऐरण स्तंभ शिलालेख से सती प्रथा के पहले अभिलेखीय साक्ष्य मिले हैं।"
+            },
+            {
+                id: 124,
+                q_hi: "मध्यप्रदेश की कौन-सी खिलाड़ी महिला क्रिकेट की कप्तान थी ?",
+                q_en: "Which player of Madhya Pradesh was the captain of women's cricket?",
+                options: [
+                    "(a) संध्या अग्रवाल / Sandhya Agarwal",
+                    "(b) स्निग्धा मेहता / Snigdha Mehta",
+                    "(c) मीना / Meena",
+                    "(d) इनमें से कोई नहीं / None of these"
+                ],
+                correct: "(a)",
+                explanation: "संध्या अग्रवाल भारतीय महिला क्रिकेट टीम की पूर्व कप्तान हैं, वह इंदौर की रहने वाली है।"
+            },
+            {
+                id: 125,
+                q_hi: "नवदाटोली (पुरातात्विक स्थल) निम्न में से किससे संबद्ध है?",
+                q_en: "Navdatoli (archaeological site) is associated with which of the following?",
+                options: [
+                    "(a) ताम्रपाषाणीय संस्कृति से / From Chalcolithic culture",
+                    "(b) लौहयुगीन संस्कृति से / From Iron Age culture",
+                    "(c) पाषाण संस्कृति से / From Stone culture",
+                    "(d) वैदिक संस्कृति से / From Vedic culture"
+                ],
+                correct: "(a)",
+                explanation: "नवदाटोली, मध्य भारत में मध्यप्रदेश में नर्मदा नदी पर स्थित एक आधुनिक गाँव और ताम्र युग की बस्ती दोनों को संदर्भित करता है। प्राचीन गाँव चार चरणों में बसा हुआ था, जिनमें से प्रत्येक को अलग-अलग प्रकार के मिट्टी के बर्तनों द्वारा परिभाषित किया गया था। वर्तमान में नवदाटोली खरगौन जिले में स्थित है।"
+            },
+            {
+                id: 126,
+                q_hi: "हाल ही में, किस संस्था को मध्यप्रदेश का 'राष्ट्रीय महात्मा गांधी सम्मान-2021' प्रदान किया गया है?",
+                q_en: "Recently, which organization has been awarded the 'National Gandhi Samman-2021' of Madhya Pradesh?",
+                options: [
+                    "(a) भटके विमुक्त सामाजिक संस्थान / Bhatake Vimukta Social Institution",
+                    "(b) अखिल भारतीय गायत्री परिवार / All India Gayatri Parivar",
+                    "(c) ग्रामीण विकास विज्ञान समिति / Rural Development Science Committee",
+                    "(d) कस्तूरबा गांधी स्मारक ट्रस्ट / Kasturba Gandhi Memorial Trust"
+                ],
+                correct: "(c)",
+                explanation: "राष्ट्रपिता महात्मा गांधी और लाल बहादुर शास्त्री की जयंती पर 2 अक्टूबर को भोपाल में रविंद्र भवन में ग्रामीण विकास विज्ञान समिति जोधपुर को राष्ट्रीय महात्मा गांधी सम्मान 2021 से सम्मानित किया गया है।"
+            },
+            {
+                id: 127,
+                q_hi: "होशंगशाह का मकबरा किस लिए प्रसिद्ध है?",
+                q_en: "Why is the tomb of Hoshangshah famous?",
+                options: [
+                    "(a) संगमरमर से बनी प्रथम इमारत के लिए / For the first building made of marble",
+                    "(b) अपनी भव्यता के लिए / For his magnificence",
+                    "(c) विशेष शैली में बने होने के लिए / To be made in a particular style",
+                    "(d) इनमें से कोई नहीं / None of these"
+                ],
+                correct: "(a)",
+                explanation: "मध्यप्रदेश के माण्डू में मालवा के मुस्लिम शासक होशंगशाह का मकबरा स्थित है। यह मकबरा संगमरमर से बनी भारत की पहली इमारत होने के कारण प्रसिद्ध है।"
+            },
+            {
+                id: 128,
+                q_hi: "मालवा का पठार मध्यप्रदेश के कितने प्रतिशत क्षेत्रफल में विस्तृत है?",
+                q_en: "The plateau of malwa is spread over what percent of the area of Madhya Pradesh?",
+                options: [
+                    "(a) 28.6%",
+                    "(b) 25.06%",
+                    "(c) 30.4%",
+                    "(d) 18.8%"
+                ],
+                correct: "(a)",
+                explanation: "मालवा का पठार मध्यप्रदेश के सबसे बड़ा पठार है यह 28.6% में फैला हुआ है। इस पठार की सबसे ऊँची चोटी सिगार चोटी 881 मीटर है।"
+            },
+            {
+                id: 129,
+                q_hi: "मध्यप्रदेश का कोयला उत्पादन में कौन-सा स्थान है।",
+                q_en: "What is the position of madhya Pradesh in coal production.",
+                options: [
+                    "(a) पहला / First",
+                    "(c) तीसरा / Third",
+                    "(b) दूसरा / Second",
+                    "(d) चौथा / Fourth"
+                ],
+                correct: "(d)",
+                explanation: "मध्यप्रदेश का कोयला उत्पादन में चौथा स्थान हैं।"
+            },
+            {
+                id: 130,
+                q_hi: "एशिया की सबसे बड़ी मैग्नीज खदान किस जिले में स्थित है?",
+                q_en: "The largest manganese mine of Asia is located in which district?",
+                options: [
+                    "(a) कोरबा / Korba",
+                    "(b) सिंगरौली / Singrauli",
+                    "(c) बालाघाट / Balaghat",
+                    "(d) दतिया / Datia"
+                ],
+                correct: "(c)",
+                explanation: "एशिया की सबसे बड़ी खुले मुँह की खदान भारवैली (बालाघाट) जो मैग्नीज के लिए प्रसिद्ध है मध्यप्रदेश के बालाघाट जिले में स्थित है।"
+            },
+            {
+                id: 131,
+                q_hi: "मध्यप्रदेश में दिल्ली दरवाजा कहाँ स्थित है-",
+                q_en: "Where is Delhi Darwaza located in Madhya pradesh-",
+                options: [
+                    "(a) माण्डू / Mandu",
+                    "(b) अमरकंटक / Amarkantak",
+                    "(c) ओरछा / Orchha",
+                    "(d) पचमढ़ी / Pachmarhi"
+                ],
+                correct: "(a)",
+                explanation: "मध्यप्रदेश के मुख्य पर्यटन स्थल माण्डू में दिल्ली दरवाजा स्थित है। यह माण्डू का मुख्य दरवाजा है। माना जाता है कि मुगल शासक अकबर ने इसी दरवाजे से माण्डू में प्रवेश किया था।"
+            },
+            {
+                id: 132,
+                q_hi: "राज्य का एक मात्र जिला जहाँ 'राकफास्फेट' प्राप्त होता है",
+                q_en: "The only district of the state where 'rock phosphate' obtained is?",
+                options: [
+                    "(a) गुना / Guna",
+                    "(b) मुरैना / Morena",
+                    "(c) उज्जैन / Ujjain",
+                    "(d) झाबुआ / Jhabua"
+                ],
+                correct: "(d)",
+                explanation: "मध्यप्रदेश का एक मात्र रॉकफॉस्फेट झाबुआ जिले से उत्खनन किया जाता है।"
+            },
+            {
+                id: 133,
+                q_hi: "मध्यप्रदेश में बॉक्साइट कहाँ से मिलता है?",
+                q_en: "Where bauxite is found in Madhya Pradesh?",
+                options: [
+                    "(a) होशंगाबाद / Hosangabad",
+                    "(b) इंदौर / Indore",
+                    "(c) बैतूल / Betul",
+                    "(d) जबलपुर / Jabalpur"
+                ],
+                correct: "(d)",
+                explanation: "1960 में पहली बार कटनी जिले से बॉक्साइट का उत्खनन प्रारंभ हुआ वर्तमान में मध्यप्रदेश के कटनी, जबलपुर, सतना, मण्डला, शहडोल जिले में बॉक्साइट पाया जाता है। अमरकंटक से निकाला गया बॉक्साइट उत्तरप्रदेश के मिर्जापुर में रेणुकूट के एल्यूमिनियम कारखाने में भेजा जाता है।"
+            },
+            {
+                id: 134,
+                q_hi: "किन खनिजों के उत्पादन में मध्यप्रदेश प्रथम स्थान पर है?",
+                q_en: "Madhya Pradesh ranks first in the production of which minerals?",
+                options: [
+                    "(a) कोयला एवं लोहा / Coal and Iron",
+                    "(b) तांबा एवं हीरा / Copper and Diamond",
+                    "(c) यूरेनियम एवं सोना / Uranium and Gold",
+                    "(d) हीरा एवं लोहा / Diamond and iron"
+                ],
+                correct: "(b)",
+                explanation: "मध्यप्रदेश में खनिज उत्पादन में प्रथम स्थान तांबा, हीरा, गैरू, खनिजों का उत्खनन किया जाता है। मलाजखण्ड बालाघाट में ताँबे की खान के लिए प्रसिद्ध है।"
+            },
+            {
+                id: 135,
+                q_hi: "मध्यप्रदेश के किस जिले में मूंगफली की खेती की जाती है?",
+                q_en: "In which district of the Madhya Pradesh is groundnut cultivated?",
+                options: [
+                    "(a) मंदसौर / Mandsaur",
+                    "(b) खरगौन / Khargone",
+                    "(c) देवास / Dewas",
+                    "(d) जबलपुर / Jabalpur"
+                ],
+                correct: "(b)",
+                explanation: "मूंगफली का सर्वाधिक उत्पादन खरगौन जिले के आस-पास के क्षेत्र उत्पादन किया जाता है।"
+            },
+            {
+                id: 136,
+                q_hi: "किस जनजाति के प्रमुख देवता 'लोहासुर' हैं?",
+                q_en: "The main deity of which tribe is 'Lohasur'?",
+                options: [
+                    "(a) कोल / Cole",
+                    "(b) पनिका / Panika",
+                    "(c) पारधी / Pardhi",
+                    "(d) अगरिया / Agariya"
+                ],
+                correct: "(d)",
+                explanation: "अगरिया जनजाति के लोग लोहासुर को अपने देवता के रूप में पूजते हैं। अगरिया लोहा पिघलाने वाले श्रमिक और खनिक हैं। अगरिया नाम हिंदी शब्द आग से लिया गया है, जिसका अर्थ होता है आग।"
+            },
+            {
+                id: 137,
+                q_hi: "मध्यप्रदेश के किस जिले की पहचान गन्ना की फसल के लिए एक जिला एक उत्पाद के रूप में बनी है?",
+                q_en: "Which district of Madhya Pradesh has been identified as one district one product for sugarcane crop?",
+                options: [
+                    "(a) नरसिंहपुर / Narsinghpur",
+                    "(b) नर्मदापुरम / Narmadapuram",
+                    "(c) जबलपुर / Jabalpur",
+                    "(d) बैतूल / Betul"
+                ],
+                correct: "(a)",
+                explanation: "मध्यप्रदेश में गन्ने का उत्पादन नरसिंहपुर जिले में सर्वाधिक होता है। एवं गन्ना अनुसंसाधन केन्द्र भी नरसिंहपुर में स्थित है।"
+            },
+            {
+                id: 138,
+                q_hi: "चंबल नदी का उद्गम कहाँ से होता है?",
+                q_en: "Where does the Chambal river originate?",
+                options: [
+                    "(a) जानापाव पहाड़ी / Janapaon Hill",
+                    "(b) पचमढ़ी हिल / Pachmarhi Hill",
+                    "(c) सतपुड़ा श्रेणी / Satpura Hill",
+                    "(d) मैकाल श्रेणी / Mecall Hill"
+                ],
+                correct: "(a)",
+                explanation: "चंबल नदी का उद्गम इंदौर जिले की महू तहसील (जानापाव पहाड़ी) से होता है। इसकी कुल लम्बाई 965 कि.मी. है। तथा यह यमुना की सबसे बड़ी सहायक नदी है। इसका प्राचीन नाम चर्मावती, धर्मावती था।"
+            },
+            {
+                id: 139,
+                q_hi: "किस नदी को 'मालवा की गंगा' कहा जाता है।",
+                q_en: "Which river is called 'Ganga of Malwa'?",
+                options: [
+                    "(a) नर्मदा / Narmada",
+                    "(b) क्षिप्रा / Kshipra",
+                    "(c) ताप्ती / Tapti",
+                    "(d) वेनगंगा / Wainganga"
+                ],
+                correct: "(b)",
+                explanation: "क्षिप्रा नदी का उद्गम इंदौर जिले के काकरी बरड़ी नामक स्थान से होता है। इसी नदी के किनारे उज्जैन में महांकाल मंदिर स्थित है। इसी नदी को मालवा की गंगा कहा जाता है। इसी नदी के तट पर समुद्र मंथन के दौरान 14 रत्नों का बँटवारा हुआ था। इसका प्राचीन नाम मोक्षदायनी, पापहरणि, सलाल आदि है।"
+            },
+            {
+                id: 140,
+                q_hi: "किस नेशनल पार्क को एडिटर्स चॉइस अवार्ड मिला है?",
+                q_en: "Which National Park has got the Editor's Choice Award?",
+                options: [
+                    "(a) कान्हा-किसली / Kanha-Kisli",
+                    "(b) सतपुड़ा / Satpura",
+                    "(c) बांधवगढ़ / Bandhavgarh",
+                    "(d) पन्ना / Panna"
+                ],
+                correct: "(c)",
+                explanation: "मध्यप्रदेश के सतपुड़ा नेशनल पार्क को बेस्ट वाइल्डलाइफ डेस्टिनेशन श्रेणी में इंडिया टुडे का एडिटर्स चॉइस अवार्ड मिला है। यह राष्ट्रीय उद्यान होशंगाबाद जिले में स्थित है। इसकी स्थापना 1981 में हुई थी। (Note: The PDF answer key says (c) Bandhavgarh, but the explanation text incorrectly describes Satpura. We will follow the provided answer letter.)"
+            },
+            {
+                id: 141,
+                q_hi: "बाणसागर बाँध किस नदी पर स्थित है?",
+                q_en: "Bansagar Dam is situated in which river?",
+                options: [
+                    "(a) सोन / Son",
+                    "(b) वेनगंगा / Venganga",
+                    "(c) ताप्ती / Tapti",
+                    "(d) केन / Ken"
+                ],
+                correct: "(a)",
+                explanation: "बाणसागर बाँध मध्यप्रदेश के शहडोल जिले के देवलोद नामक स्थान पर निर्मित किया गया है। इस बांध की क्षमता 425 मेगावाट विद्युत उत्पादित की जाती है। बाणसागर बांध से तीन राज्यों की संयुक्त परियोजना है।"
+            },
+            {
+                id: 142,
+                q_hi: "अफीम का सर्वाधिक उत्पादन किस जिले में होता है?",
+                q_en: "In which district the maximum production of opium is obtained?",
+                options: [
+                    "(a) नीमच / Neemach",
+                    "(b) मण्डला / Mandla",
+                    "(c) खण्डवा / Khandwa",
+                    "(d) जबलपुर / Jabalpur"
+                ],
+                correct: "(a)",
+                explanation: "नीमच, मंदसौर जिले की जलवायु अफीम के उत्पादन के लिए उपयुक्त है और इस प्रकार अफीम का व्यापार इस क्षेत्र में प्रमुख खेती वाली फसलों में से एक है।"
+            },
+            {
+                id: 143,
+                q_hi: "वर्ष 2022 में मध्यप्रदेश के किस जिले में डायनासोर के अण्डों के जीवाश्म मिले हैं?",
+                q_en: "In which district of Madhya Pradesh fossils of dinosaur eggs have been found in the year 2022?",
+                options: [
+                    "(a) सीहोर / Sehore",
+                    "(b) टीकमगढ़ / Tikamgarh",
+                    "(c) बड़वानी / Barwani",
+                    "(d) धार / Dhar"
+                ],
+                correct: "(c)",
+                explanation: "मध्यप्रदेश के बड़वानी जिले के सेंधवा वन मंडल में आने वाला वरला रेंज में डायनासोर के अंडे के जीवाश्म मिलने की पुष्टि हुई है। दरअसल एक पहाड़ी क्षेत्र में पौधारोपण के दौरान अतिक्रमण रोकने के लिए खाई खोदी गई थी। इस दौरान जमीन से निकला मटीरियल वहीं रखा हुआ था। 2 साल पहले वनरक्षक बद्रीलाल तरौले की पोस्टING क्षेत्र में हुई थी। अब उनका दावा है कि डायनासोर के जीवाश्म हो सकते हैं।"
+            },
+            {
+                id: 144,
+                q_hi: "मध्यप्रदेश की श्रुति यादव ने 74वें अंतर्राष्ट्रीय बॉक्सिंग टूर्नामेंट में कौन-सा पदक जीता है?",
+                q_en: "Which medal has been won by Shruti Yadav of Madhya Pradesh in the 74th International Boxing Tournament?",
+                options: [
+                    "(a) स्वर्ण / Gold",
+                    "(c) कांस्य / Bronze",
+                    "(b) रजत / Silver",
+                    "(d) कोई पदक नहीं / No medal"
+                ],
+                correct: "(c)",
+                explanation: "श्रुति ने अंतर्राष्ट्रीय करियर की शुरुआत 2015 जूनियर वर्ल्ड बॉक्सिंग से की थी। मुक्केबाजी की स्पर्द्धाओं में श्रुति ने अब तक छह पदक जीते हैं। वे 2015 में चीनी ताइपे में हुए जूनियर वर्ल्ड चैंपियनशिप में खेल चुकी हैं। इस खिलाड़ी ने इससे पूर्व बुल्गारिया में 74 वीं अंतर्राष्ट्रीय बॉक्सिंग टूर्नामेंट में कांस्य पदक जीता था।"
+            },
+            {
+                id: 145,
+                q_hi: "किस जिले की लोक गायिका श्रीमती उर्मिला पांडे को संगीत नाटक अकादमी पुरस्कार से सम्मानित किया गया है?",
+                q_en: "Which district's folk singer Mrs. Urmila Pandey has been honored with the Sangeet Natak Akademi Award?",
+                options: [
+                    "(a) छतरपुर / Chhatarpur",
+                    "(b) सागर / Sagar",
+                    "(c) टीकमगढ़ / Tikamgarh",
+                    "(d) दमोह / Damoh"
+                ],
+                correct: "(a)",
+                explanation: "छतरपुर की बुंदेली लोक गायिका श्रीमती उर्मिला पांडे को लोक संगीत में विशेष योगदान के लिए वर्ष 2019 के संगीत नाटक अकादमी पुरस्कार से सम्मानित किया गया है।"
+            },
+            {
+                id: 146,
+                q_hi: "सोन नदी का उद्गम किन पहाड़ियों से होता है?",
+                q_en: "From which hills does Son river originate?",
+                options: [
+                    "(a) अमरकंटक पहाड़ी / Amarkantak Hill",
+                    "(b) मैकॉल श्रेणी / Mecall range",
+                    "(c) सतपुड़ा श्रेणी / Satpura range",
+                    "(d) विंध्यन श्रेणी / Vindhayan range"
+                ],
+                correct: "(a)",
+                explanation: "सोन नदी का उद्गम अनुपपूर जिले के अमरकंटक पहाड़ी से हुआ है। इस नदी पर बाणसागर बांध निर्मित किया गया है। यह नदी गंगा की सहायक नदी है। सोन नदी की कुल लंबाई 870 किमी. है। इसका प्राचीन नाम स्वर्णा, सोनभद्र आदि।"
+            },
+            {
+                id: 147,
+                q_hi: "'खेलगाँव' का शिलान्यास किस तारीख को किया गया?",
+                q_en: "The foundation stone of 'Khelgaon' was laid on which date?",
+                options: [
+                    "(a) अप्रैल, 2007 / April, 2007",
+                    "(b) मार्च, 2006 / March, 2006",
+                    "(c) मई, 2007 / May, 2007",
+                    "(d) फरवरी, 2007 / February, 2007"
+                ],
+                correct: "(a)",
+                explanation: "मध्यप्रदेश के सतगढ़ी में सर्व सुविधा युक्त खेलगांव को स्थापित किया गया है। यह खेल गांव भोपाल में स्थित है। इस खेलगाँव का शिलान्यास मुख्यमंत्री शिवराजसिंह चौहान ने 5 अप्रैल 2007 को किया।"
+            },
+            {
+                id: 148,
+                q_hi: "किस नदी को मध्यप्रदेश की गंगा कहा जाता है?",
+                q_en: "Which river is called the Ganga of Madhya Pradesh?",
+                options: [
+                    "(a) चंबल / Chambal",
+                    "(b) बेतवा / Betwa",
+                    "(c) क्षिप्रा / Kshipra",
+                    "(d) वेनगंगा / Wainganga"
+                ],
+                correct: "(b)",
+                explanation: "बेतवा नदी का उद्गम रायसेन जिले के कुमरा गाँव से हुआ है। इस नदी पर माता टीला बाँध निर्मित किया गया है। इस नदी का प्राचीन नाम बेत्रवती था। यह यमुना नदी की सहायक नदी है। इस नदी को मध्यप्रदेश की गंगा प्रदूषण के आधार पर कहा जाता है। पवित्रता के आधार पर मध्यप्रदेश की गंगा नर्मदा है।"
+            },
+            {
+                id: 149,
+                q_hi: "भेड़ाघाट किस नदी के तट पर स्थित है?",
+                q_en: "Bheraghat is situated on the banks of which river?",
+                options: [
+                    "(a) नर्मदा / Narmada",
+                    "(b) यमुना / Yamuna",
+                    "(c) ताप्ती / Tapti",
+                    "(d) शक्कर / Shakkar"
+                ],
+                correct: "(a)",
+                explanation: "भेड़ाघाट मध्यप्रदेश के जबलपुर जिले में एक शहर है। जबलपुर शहर से लगभग 20 किमी दूर भेड़ाघाट नर्मदा नदी के किनारे स्थित है। भेड़ाघाट के संगमरमरीय सौंदर्य और शानदार झरनों के लिए ही जाना जाता है, साथ ही धुआंधार जलप्रपात यही पर स्थित है।"
+            },
+            {
+                id: 150,
+                q_hi: "शंकर लक्ष्मण किस खेल विधा से संबंधित हैं?",
+                q_en: "Shankar Laxman is related to which sport?",
+                options: [
+                    "(a) हॉकी / Hockey",
+                    "(b) क्रिकेट / Cricket",
+                    "(c) टेबल टेनिस / Table Tennis",
+                    "(d) एथेलेटिक्स / Athletics"
+                ],
+                correct: "(a)",
+                explanation: "शंकर लक्ष्मण भारतीय हॉकी खिलाड़ी थे। वह 1956, 1960 और 1964 के ओलंपिक में भारतीय टीम के गोलकीपर थे, जिन्होंने दो स्वर्ण पदक और एक रजत पदक जीता। शंकर लक्ष्मण को गोली के नाम से भी जाना जाता है। शंकर लक्ष्मण का संबंध इंदौर जिले की महू तहसील से है।"
+            }
+        ];
+
+        // --- DOM Elements ---
+        const homeView = document.getElementById('home-view');
+        const quizView = document.getElementById('quiz-view');
+        const resultsView = document.getElementById('results-view');
+        const solutionModal = document.getElementById('solution-modal');
+
+        const quizHeader = document.getElementById('quiz-header');
+        const questionProgress = document.getElementById('question-progress');
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+
+        const resultsHeader = document.getElementById('results-header');
+        const scoreText = document.getElementById('score-text');
+        const questionNav = document.getElementById('question-nav');
+        const backToHomeBtn = document.getElementById('back-to-home-btn');
+
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalQuestionHi = document.getElementById('modal-question-hi');
+        const modalQuestionEn = document.getElementById('modal-question-en');
+        const modalUserAnswer = document.getElementById('modal-user-answer');
+        const modalCorrectAnswer = document.getElementById('modal-correct-answer');
+        const modalExplanation = document.getElementById('modal-explanation');
+
+        // --- App State ---
+        let currentMockID = 0;
+        let currentMockQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // Stores { q101: '(a)', q102: '(c)', ... }
+
+        // --- Functions ---
+
+        /**
+         * Starts a specific mock test
+         */
+        function startMock(mockID) {
+            currentMockID = mockID;
+            const start = (mockID - 1) * 10;
+            const end = mockID * 10;
+            currentMockQuestions = allQuestionsData.slice(start, end);
+            
+            currentQuestionIndex = 0;
+            userAnswers = {};
+
+            // Update quiz header
+            quizHeader.textContent = `Mock Test ${mockID} (${currentMockQuestions[0].id}-${currentMockQuestions[9].id})`;
+            
+            // Show quiz view, hide home view
+            homeView.classList.add('hidden');
+            resultsView.classList.add('hidden');
+            quizView.classList.remove('hidden');
+            
+            renderQuestion();
+        }
+
+        /**
+         * Renders the current question based on currentQuestionIndex
+         */
+        function renderQuestion() {
+            const q = currentMockQuestions[currentQuestionIndex];
+            
+            const optionsHtml = q.options.map((option, i) => {
+                // Ensure a value is extracted, fallback to the option text itself if regex fails
+                const optionMatch = option.match(/(\(.\))/);
+                const optionValue = optionMatch ? optionMatch[0] : option;
+                const isChecked = userAnswers[`q${q.id}`] === optionValue;
+                
+                return `
+                    <div class="option-container">
+                        <input type="radio" name="q${q.id}" id="q${q.id}-o${i}" value="${optionValue}" class="hidden" ${isChecked ? 'checked' : ''}>
+                        <label for="q${q.id}-o${i}" class="option-label">
+                            <span class="outer-ring">
+                                <span class="inner-dot"></span>
+                            </span>
+                            ${option}
+                        </label>
+                    </div>
+                `;
+            }).join('');
+
+            questionContainer.innerHTML = `
+                <p class="question-title-hi">${q.id}. ${q.q_hi}</p>
+                <p class="question-title-en">${q.q_en}</p>
+                <div class="options-list" data-question-id="${q.id}">
+                    ${optionsHtml}
+                </div>
+            `;
+            
+            // Re-apply checked state visuals
+            const checkedValue = userAnswers[`q${q.id}`];
+            if (checkedValue) {
+                const checkedRadio = document.querySelector(`input[name="q${q.id}"][value="${checkedValue}"]`);
+                if(checkedRadio) {
+                    checkedRadio.checked = true;
+                    const label = checkedRadio.nextElementSibling;
+                    label.classList.add('checked'); // Custom class to re-apply styles
+                    label.querySelector('.inner-dot').style.display = 'block';
+                    label.querySelector('.outer-ring').style.borderColor = 'var(--color-blue-600)';
+                    label.style.backgroundColor = 'var(--color-blue-100)';
+                    label.style.borderColor = 'var(--color-blue-600)';
+                }
+            }
+
+            // Update progress
+            questionProgress.textContent = `Question ${currentQuestionIndex + 1} of 10`;
+
+            // Update button visibility
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === 9) { // 9 is the last index (10th question)
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+        
+        /**
+         * Saves the selected answer for the current question
+         */
+        function saveCurrentAnswer() {
+            const qId = currentMockQuestions[currentQuestionIndex].id;
+            const checkedRadio = document.querySelector(`input[name="q${qId}"]:checked`);
+            if (checkedRadio) {
+                userAnswers[`q${qId}`] = checkedRadio.value;
+            }
+        }
+        
+        /**
+         * Moves to the next question
+         */
+        function goToNext() {
+            saveCurrentAnswer();
+            if (currentQuestionIndex < 9) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        /**
+         * Moves to the previous question
+         */
+        function goToPrev() {
+            saveCurrentAnswer(); // Save answer even when going back
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+        
+        /**
+         * Handles the final submission of the test
+         */
+        function handleSubmit() {
+            saveCurrentAnswer(); // Save the last answer
+            
+            let score = 0;
+            const results = [];
+            
+            currentMockQuestions.forEach(q => {
+                const userAnswer = userAnswers[`q${q.id}`];
+                const isCorrect = userAnswer === q.correct;
+                if (isCorrect) {
+                    score++;
+                }
+                results.push({ id: q.id, isCorrect });
+            });
+            
+            // Display score
+            resultsHeader.textContent = `Results for Mock Test ${currentMockID}`;
+            scoreText.textContent = `Your Score: ${score} / 10`;
+            
+            // Generate question navigation
+            generateQuestionNav(results);
+
+            // Switch views
+            quizView.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+            window.scrollTo(0, 0); // Scroll to top
+        }
+
+        /**
+         * Generates the 10 buttons for the results page
+         */
+        function generateQuestionNav(results) {
+            questionNav.innerHTML = ''; // Clear previous nav
+            results.forEach(res => {
+                const btn = document.createElement('button');
+                btn.textContent = res.id;
+                btn.dataset.qid = res.id;
+                btn.className = 'q-nav-btn'; // base class
+                if (res.isCorrect) {
+                    btn.classList.add('correct');
+                } else {
+                    btn.classList.add('incorrect');
+                }
+                btn.addEventListener('click', () => showSolution(res.id));
+                questionNav.appendChild(btn);
+            });
+        }
+        
+        /**
+         * Shows the solution modal for a specific question
+         */
+        function showSolution(qId) {
+            // Find the question from the *full* dataset
+            const question = allQuestionsData.find(q => q.id === qId);
+            const userAnswerValue = userAnswers[`q${question.id}`];
+            
+            let userAnswerText = "Not Answered";
+            if (userAnswerValue) {
+                userAnswerText = question.options.find(opt => opt.includes(userAnswerValue)) || userAnswerValue;
+            }
+            
+            const correctAnswerText = question.options.find(opt => opt.includes(question.correct));
+            const isCorrect = userAnswerValue === question.correct;
+
+            modalQuestionHi.textContent = `${question.id}. ${question.q_hi}`;
+            modalQuestionEn.textContent = question.q_en;
+            
+            modalUserAnswer.textContent = `Your Answer: ${userAnswerText}`;
+            // Reset classes
+            modalUserAnswer.className = 'modal-answer-box';
+            if (isCorrect) {
+                modalUserAnswer.classList.add('correct');
+            } else if (!userAnswerValue) {
+                modalUserAnswer.classList.add('unanswered');
+            } else {
+                modalUserAnswer.classList.add('incorrect');
+            }
+
+            modalCorrectAnswer.textContent = `Correct Answer: ${correctAnswerText}`;
+            modalExplanation.innerHTML = question.explanation.replace(/\n/g, '<br>');
+
+            solutionModal.classList.remove('hidden');
+            solutionModal.classList.add('visible');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        /**
+         * Closes the solution modal
+         */
+        function closeSolution() {
+            solutionModal.classList.add('hidden');
+            solutionModal.classList.remove('visible');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+        
+        /**
+         * Returns to the main home screen
+         */
+        function goToHome() {
+            resultsView.classList.add('hidden');
+            quizView.classList.add('hidden');
+            homeView.classList.remove('hidden');
+            
+            // Reset state
+            currentMockID = 0;
+            currentMockQuestions = [];
+            currentQuestionIndex = 0;
+            userAnswers = {};
+        }
+
+        // --- Event Listeners ---
+
+        // Home screen buttons
+        document.querySelectorAll('.mock-start-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                startMock(parseInt(btn.dataset.mockId));
+            });
+        });
+
+        // Quiz navigation
+        prevBtn.addEventListener('click', goToPrev);
+        nextBtn.addEventListener('click', goToNext);
+        submitBtn.addEventListener('click', handleSubmit);
+        
+        // Listen for radio button changes inside the question container
+        questionContainer.addEventListener('change', (e) => {
+            if (e.target.type === 'radio') {
+                // Remove checked style from all labels in this group
+                const groupName = e.target.name;
+                document.querySelectorAll(`input[name="${groupName}"]`).forEach(radio => {
+                    const label = radio.nextElementSibling;
+                    if (label) {
+                        label.style.backgroundColor = 'var(--color-card)';
+                        label.style.borderColor = 'var(--color-gray-300)';
+                        label.querySelector('.inner-dot').style.display = 'none';
+                        label.querySelector('.outer-ring').style.borderColor = 'var(--color-gray-400)';
+                    }
+                });
+                
+                // Add checked style to the selected label
+                const selectedLabel = e.target.nextElementSibling;
+                if (selectedLabel) {
+                    selectedLabel.style.backgroundColor = 'var(--color-blue-100)';
+                    selectedLabel.style.borderColor = 'var(--color-blue-600)';
+                    selectedLabel.querySelector('.inner-dot').style.display = 'block';
+                    selectedLabel.querySelector('.outer-ring').style.borderColor = 'var(--color-blue-600)';
+                }
+            }
+        });
+
+        // Results page button
+        backToHomeBtn.addEventListener('click', goToHome);
+        
+        // Modal close buttons
+        closeModalBtn.addEventListener('click', closeSolution);
+        solutionModal.addEventListener('click', (e) => {
+            if (e.target.id === 'solution-modal') {
+                closeSolution();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
